@@ -987,11 +987,6 @@ footer {
     box-shadow: var(--shadow);
 }
 
-.tool-grid article:nth-child(4),
-.tool-grid article:nth-child(5) {
-    grid-column: span 3;
-}
-
 .tool-grid article > p {
     margin: 0 0 16px;
     color: var(--text);
@@ -1303,9 +1298,7 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .tool-grid article,
-    .tool-grid article:nth-child(4),
-    .tool-grid article:nth-child(5) {
+    .tool-grid article {
         grid-column: span 1;
     }
 
@@ -1980,8 +1973,7 @@ footer {
     }
 
     .tool-grid article,
-    .tool-grid article:nth-child(4),
-    .tool-grid article:nth-child(5) {
+    .tool-grid article {
         grid-column: span 1;
         min-height: 0;
         padding: 8px;

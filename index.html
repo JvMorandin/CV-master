@@ -7,11 +7,22 @@
     <meta name="description"
         content="Currículo de João Vítor Morandin, QA Tester, especialista em testes de software e automação.">
     <title>João Vítor Morandin | QA Tester</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://jvmorandin.github.io/CV-master/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="João Vítor Morandin">
+    <meta property="og:title" content="João Vítor Morandin | QA Tester">
+    <meta property="og:description" content="Currículo profissional de QA Analyst, testes manuais, automação, Cypress, Playwright e testes de API.">
+    <meta property="og:url" content="https://jvmorandin.github.io/CV-master/">
+    <meta property="og:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="João Vítor Morandin | QA Tester">
+    <meta name="twitter:description" content="Currículo profissional de QA Analyst, testes manuais, automação, Cypress, Playwright e testes de API.">
+    <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <link rel="icon" type="image/png" href="Imagens/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261222-2">
 </head>
 
 <body>
@@ -98,21 +109,22 @@
                 </div>
 
                 <div class="contact-row" aria-label="Canais de contato">
-                    <a href="mailto:jvmorandin.new@gmail.com">E-mail</a>
+                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
                     <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
                         aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
                         aria-label="Copiar número do WhatsApp" title="Copiar WhatsApp">⧉</button>
-                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
-                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
 
             <aside class="profile-card" aria-label="Resumo profissional">
                 <div class="profile-grid" aria-hidden="true"></div>
                 <img class="profile-monogram" src="Imagens/joao-morandin.jpeg"
-                    alt="Retrato de João Vítor Morandin">
+                    alt="Retrato de João Vítor Morandin" width="360" height="480"
+                    decoding="async" fetchpriority="high">
                 <dl>
                     <div>
                         <dt>Local</dt>
@@ -387,7 +399,16 @@
             <aside class="contact-card">
                 <p class="eyebrow">Vamos conversar</p>
                 <h2>Interessado em adicionar qualidade ao seu produto?</h2>
-                <a class="button button-primary" href="mailto:jvmorandin.new@gmail.com">Enviar e-mail</a>
+                <div class="contact-card-actions">
+                    <a class="button button-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                    <div class="contact-card-secondary">
+                        <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
+                        <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                            aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
+                        <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
             </aside>
         </section>
     </main>
@@ -546,18 +567,8 @@
             if (event.key === 'Escape') setMobileMenu(false);
         });
 
-        const printButton = document.getElementById('print-button');
-
-        printButton.addEventListener('click', () => {
-            const originalTitle = document.title;
-            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
-            window.addEventListener('afterprint', () => {
-                document.title = originalTitle;
-            }, { once: true });
-            window.print();
-        });
     </script>
-    <script src="language-switcher.js"></script>
+    <script src="language-switcher.js?v=20261222-2"></script>
 </body>
 
 </html>

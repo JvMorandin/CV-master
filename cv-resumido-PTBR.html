@@ -6,11 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Currículo resumido de João Vítor Morandin, QA Analyst.">
     <title>João Vítor Morandin | Resumo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://jvmorandin.github.io/CV-master/cv-resumido-PTBR.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="João Vítor Morandin">
+    <meta property="og:title" content="João Vítor Morandin | Currículo resumido">
+    <meta property="og:description" content="Currículo resumido de QA Analyst com foco em testes manuais, Cypress, Playwright e testes de API.">
+    <meta property="og:url" content="https://jvmorandin.github.io/CV-master/cv-resumido-PTBR.html">
+    <meta property="og:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="João Vítor Morandin | Currículo resumido">
+    <meta name="twitter:description" content="Currículo resumido de QA Analyst com foco em testes manuais, Cypress, Playwright e testes de API.">
+    <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <link rel="icon" type="image/png" href="Imagens/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261222-2">
 </head>
 
 <body>
@@ -58,19 +69,20 @@
 
             <div class="resume-contact" aria-label="Canais de contato">
                 <p>Catanduva, SP · Trabalho remoto</p>
+                <a class="resume-whatsapp-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
                 <div class="resume-contact-action">
-                    <a href="mailto:jvmorandin.new@gmail.com">E-mail</a>
+                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
                     <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
                         aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
                 </div>
                 <div class="resume-contact-action">
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
                         aria-label="Copiar número do WhatsApp" title="Copiar WhatsApp">⧉</button>
                 </div>
                 <div>
-                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
-                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
                 <button class="button button-secondary" id="print-button" type="button">Baixar PDF</button>
             </div>
@@ -222,13 +234,6 @@
             localStorage.setItem('cv-theme', nextTheme);
             updateThemeIcon();
         });
-        document.getElementById('print-button').addEventListener('click', () => {
-            const originalTitle = document.title;
-            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
-            window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
-            window.print();
-        });
-
         const revealElements = [...document.querySelectorAll('[data-reveal]')];
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -247,7 +252,7 @@
             revealElements.forEach(element => revealObserver.observe(element));
         }
     </script>
-    <script src="language-switcher.js"></script>
+    <script src="language-switcher.js?v=20261222-2"></script>
 </body>
 
 </html>

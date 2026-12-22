@@ -129,6 +129,7 @@
             picker.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
             toggle.focus();
+            closePdfPreview();
         }
     });
 
@@ -211,7 +212,82 @@
     if (printButton) {
         printButton.addEventListener('click', function () {
             const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
-            showToast(isEnglish ? 'Preparing PDF' : 'Preparando PDF');
+            openPdfPreview(isEnglish);
         });
+    }
+
+    function openPdfPreview(isEnglish) {
+        let modal = document.querySelector('.pdf-preview-modal');
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.className = 'pdf-preview-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', isEnglish ? 'PDF preview' : 'Prévia do PDF');
+            modal.innerHTML =
+                '<div class="pdf-preview-backdrop" data-pdf-close></div>' +
+                '<section class="pdf-preview-shell">' +
+                    '<header class="pdf-preview-toolbar">' +
+                        '<div>' +
+                            '<strong class="pdf-preview-title"></strong>' +
+                            '<small class="pdf-preview-meta"></small>' +
+                        '</div>' +
+                        '<div class="pdf-preview-actions">' +
+                            '<button type="button" class="pdf-preview-close" data-pdf-close></button>' +
+                            '<button type="button" class="pdf-preview-print"></button>' +
+                        '</div>' +
+                    '</header>' +
+                    '<div class="pdf-preview-scroll">' +
+                        '<div class="pdf-preview-sheet"></div>' +
+                    '</div>' +
+                '</section>';
+            document.body.appendChild(modal);
+        }
+
+        const source = document.getElementById('print-cv');
+        const sheet = modal.querySelector('.pdf-preview-sheet');
+        sheet.replaceChildren();
+
+        if (source) {
+            const preview = source.cloneNode(true);
+            preview.removeAttribute('id');
+            preview.setAttribute('aria-hidden', 'false');
+            sheet.appendChild(preview);
+        }
+
+        modal.querySelector('.pdf-preview-title').textContent =
+            isEnglish ? 'PDF Preview' : 'Prévia do PDF';
+        modal.querySelector('.pdf-preview-meta').textContent =
+            (isEnglish ? 'A4 · 1 page · ' : 'A4 · 1 página · ') +
+            (isEnglish ? 'English' : 'Português');
+        modal.querySelector('.pdf-preview-close').textContent =
+            isEnglish ? 'Close' : 'Fechar';
+        modal.querySelector('.pdf-preview-print').textContent =
+            isEnglish ? 'Print / Save PDF' : 'Imprimir / Salvar PDF';
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        modal.querySelectorAll('[data-pdf-close]').forEach(function (element) {
+            element.onclick = closePdfPreview;
+        });
+
+        modal.querySelector('.pdf-preview-print').onclick = function () {
+            const originalTitle = document.title;
+            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
+            window.addEventListener('afterprint', function () {
+                document.title = originalTitle;
+            }, { once: true });
+            closePdfPreview();
+            window.print();
+        };
+    }
+
+    function closePdfPreview() {
+        const modal = document.querySelector('.pdf-preview-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
     }
 })();

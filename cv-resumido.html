@@ -6,11 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Resume of João Vítor Morandin, QA Analyst.">
     <title>João Vítor Morandin | Resume</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://jvmorandin.github.io/CV-master/cv-resumido.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="João Vítor Morandin">
+    <meta property="og:title" content="João Vítor Morandin | Short resume">
+    <meta property="og:description" content="Professional QA Analyst resume focused on manual testing, Cypress, Playwright and API testing.">
+    <meta property="og:url" content="https://jvmorandin.github.io/CV-master/cv-resumido.html">
+    <meta property="og:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="João Vítor Morandin | Short resume">
+    <meta name="twitter:description" content="Professional QA Analyst resume focused on manual testing, Cypress, Playwright and API testing.">
+    <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <link rel="icon" type="image/png" href="Imagens/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261222-2">
 </head>
 
 <body>
@@ -57,19 +68,20 @@
             </div>
             <div class="resume-contact" aria-label="Contact channels">
                 <p>Catanduva, SP · Remote work</p>
+                <a class="resume-whatsapp-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
                 <div class="resume-contact-action">
-                    <a href="mailto:jvmorandin.new@gmail.com">Email</a>
+                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
                     <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
                         aria-label="Copy email address" title="Copy email">⧉</button>
                 </div>
                 <div class="resume-contact-action">
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
                         aria-label="Copy WhatsApp number" title="Copy WhatsApp">⧉</button>
                 </div>
                 <div>
-                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
-                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
                 <button class="button button-secondary" id="print-button" type="button">Download PDF</button>
             </div>
@@ -221,13 +233,6 @@
             localStorage.setItem('cv-theme', nextTheme);
             updateThemeIcon();
         });
-        document.getElementById('print-button').addEventListener('click', () => {
-            const originalTitle = document.title;
-            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
-            window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
-            window.print();
-        });
-
         const revealElements = [...document.querySelectorAll('[data-reveal]')];
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -246,7 +251,7 @@
             revealElements.forEach(element => revealObserver.observe(element));
         }
     </script>
-    <script src="language-switcher.js"></script>
+    <script src="language-switcher.js?v=20261222-2"></script>
 </body>
 
 </html>

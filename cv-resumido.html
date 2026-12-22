@@ -1,70 +1,226 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-<html>
+<!doctype html>
+<html lang="en">
 
 <head>
-	<title>CV</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Resume of João Vítor Morandin, QA Analyst.">
+    <title>João Vítor Morandin | Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="noise" aria-hidden="true"></div>
 
-	<h1>Curriculum Vitæ</h1>
+    <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Go to top">
+            <span class="brand-mark">JM</span>
+            <span>João Morandin</span>
+        </a>
+        <nav class="nav-actions" aria-label="Main navigation">
+            <div class="mode-switch" role="group" aria-label="Resume format">
+                <a class="active" href="cv-resumido.html" aria-current="page">Short</a>
+                <a href="cv-completo.html">Complete</a>
+            </div>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme">
+                <span id="theme-icon" aria-hidden="true">◐</span>
+            </button>
+            <div class="language-picker">
+                <button class="language-button" id="language-toggle" type="button"
+                    aria-label="Change language" aria-haspopup="menu" aria-expanded="false">
+                    <span aria-hidden="true">🌐</span>
+                    <span class="language-code">EN</span>
+                    <span class="language-caret" aria-hidden="true">⌄</span>
+                </button>
+                <div class="language-menu" id="language-menu" role="menu" aria-label="Choose language">
+                    <button type="button" role="menuitem" data-language="pt-BR">
+                        <span>Português</span><small>BR</small>
+                    </button>
+                    <button type="button" role="menuitem" data-language="en">
+                        <span>English</span><small>US</small>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
 
+    <main>
+        <section class="resume-hero" id="inicio">
+            <div>
+                <p class="eyebrow"><span class="status-dot"></span> Available for opportunities</p>
+                <h1>João Vítor <span>Morandin</span></h1>
+                <p class="role">QA Analyst <span>/</span> Quality Assurance</p>
+            </div>
+            <div class="resume-contact" aria-label="Contact channels">
+                <p>Catanduva, SP · Remote work</p>
+                <a href="mailto:jvmorandin.new@gmail.com">jvmorandin.new@gmail.com</a>
+                <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp: +55 (17) 99213-4521</a>
+                <div>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+                <button class="button button-secondary" id="print-button" type="button">Download PDF</button>
+            </div>
+        </section>
 
-	<ul id="menu">
-		<div>
-			<li class="ativo">Short</li>
-			<li><a href="cv-completo.html">Complete</a></li>
-		</div>
+        <section class="resume-section">
+            <div class="resume-section-heading">
+                <span>01</span>
+                <h2>Professional summary</h2>
+            </div>
+            <p>
+                QA Analyst working since 2019 with manual, automated and API testing.
+                Experience with Cypress, Playwright, SQL and Postman, as well as collaborative work
+                with development teams and quality assurance for deliveries.
+            </p>
+            <div class="language-tags">
+                <span>PT — Native</span>
+                <span>EN — Fluent</span>
+                <span>JP — Basic</span>
+            </div>
+        </section>
 
-		<div class='Bandeiras' id='bandeiras'>
-			<li><a href="cv-resumido-PTBR.html"><img src="Imagens/Brasil.png" width="25px"></a></li>
-			<li class="ativo"><img src="Imagens/USA.png" width="20px"></li>
-		</div>
+        <section class="resume-section">
+            <div class="resume-section-heading">
+                <span>02</span>
+                <h2>Professional experience</h2>
+            </div>
+            <article class="resume-experience">
+                <div>
+                    <h3>QA Analyst</h3>
+                    <p>2Mundos</p>
+                </div>
+                <span>April 2023 — Present · Remote</span>
+                <ul>
+                    <li>Creation of Test Cases and execution of manual testing.</li>
+                    <li>Development of automation with Cypress and Playwright.</li>
+                    <li>Planning and execution of API testing.</li>
+                    <li>Collaboration with development teams to validate features and identify defects.</li>
+                </ul>
+            </article>
+            <article class="resume-experience">
+                <div>
+                    <h3>QA Tester</h3>
+                    <p>Integrativa Tecnologia e Gestão de Negócios</p>
+                </div>
+                <span>November 2019 — March 2023</span>
+                <ul>
+                    <li>Creation and execution of test cases and functional testing.</li>
+                    <li>Test automation and defect communication with technical teams.</li>
+                    <li>Figma prototyping, SQL validation and delivery follow-up.</li>
+                </ul>
+            </article>
+        </section>
 
-	</ul>
+        <section class="resume-section">
+            <div class="resume-section-heading">
+                <span>03</span>
+                <h2>Technologies and practices</h2>
+            </div>
+            <div class="resume-tools">
+                <p><strong>Automation</strong><span>Cypress, Playwright</span></p>
+                <p><strong>Testing</strong><span>Manual, API, functional, exploratory, regression</span></p>
+                <p><strong>API and data</strong><span>Postman, SQL</span></p>
+                <p><strong>Management</strong><span>Jira, Trello, Figma</span></p>
+                <p><strong>CI/CD and version control</strong><span>Git, GitHub, GitLab, GitHub Actions</span></p>
+                <p><strong>Methodologies</strong><span>Scrum, Kanban, BDD, TDD</span></p>
+            </div>
+        </section>
 
-	<!-- SOBRE MIM -->
-	<div class="secao">
-		<h2>Personal Information</h2>
-		<!-- Nome-->
-		<div id="hcard-João-Vítor-Morandin" class="vcard">
-			<span class="given-name">Joao</span>
-			<span class="additional-name">Vítor</span>
-			<span class="family-name">Morandin</span>
-			<!-- Email e links -->
-			<a class="email" href="mailto:jvmorandin.new@gmail.com">jvmorandin.new@gmail.com</a>
-			<a class="Linkedin" target="_blank" href="https://www.linkedin.com/in/joão-vítor-morandin">Linkedin</a>
-			<a class="url" target="_blank" href="https://www.github.com/JvMorandin">GitHub</a>
-			<span>Phone Number: 55+ (17) 99213-4521</span>
-			<!-- Local -->
-			<div class="adr">
-				<span class="locality">Catanduva,</span>
-				<span class="region">São Paulo</span>
-			</div>
-		</div>
-	</div>
+        <section class="resume-section resume-education">
+            <div class="resume-section-heading">
+                <span>04</span>
+                <h2>Education</h2>
+            </div>
+            <article>
+                <h3>Postgraduate Specialization in Software Testing</h3>
+                <p>Universidade Cruzeiro do Sul · 360 hours · Completed in 2024</p>
+            </article>
+            <article>
+                <h3>IT Management</h3>
+                <p>FATEC Catanduva · 2021–2023</p>
+            </article>
+            <article>
+                <h3>Law Degree</h3>
+                <p>UNIFIPA — Centro Universitário Padre Albino · 2014–2018</p>
+            </article>
+        </section>
+    </main>
 
-	<div class="secao">
-		<h2>About Me</h2>
+    <footer><p>João Vítor Morandin</p><p>QA Analyst / Brazil</p></footer>
 
-		<p>
-			Hello, my name is João I'm from Catanduva-SP, Brazil.<br><br>
-			My Frist degree was in law, at the time I was young, fresh from high school, and I wasn't sure what would i
-			do for the rest of my life.<br><br>
-			So, inspired by my parents I graduted in law school. I tried to become a lawyer but I started to work in a
-			legaltech.<br><br>
-			I worked at the legal department for a year and the oportunity to work more with tecnology showed up. I was
-			transferred to the Q.A Department to work with Quality Assurence.<br><br>
-			I started the IT Management colege and I Work as a Q.A for over 2 years now.<br><br>
-			My objetives are to grow in this carrer and grow as a person.<br><br>
-			I'm a fast learner, hard worker and I'm good teamworker<br><br>
-		</p>
-	</div>
-	<div id="footnote">
-		<p>work in progress</p>
-	</div>
+    <section class="print-cv" id="print-cv" aria-label="PDF resume">
+        <header class="print-header">
+            <h1>João Vítor Morandin</h1>
+            <p class="print-role">QA Analyst</p>
+            <p>Catanduva, SP · Remote work</p>
+            <p>jvmorandin.new@gmail.com · WhatsApp: +55 (17) 99213-4521 · linkedin.com/in/joão-vítor-morandin · github.com/JvMorandin</p>
+            <p>PT — Native · EN — Fluent · JP — Basic</p>
+        </header>
+        <section class="print-section">
+            <h2>Professional summary</h2>
+            <p>QA Analyst working since 2019 with manual, automated and API testing. Experience with Cypress, Playwright, SQL and Postman, as well as collaborative work with development teams and quality assurance for deliveries.</p>
+        </section>
+        <section class="print-section">
+            <h2>Professional experience</h2>
+            <article>
+                <div class="print-experience-heading"><h3>QA Analyst · 2Mundos</h3><span>April 2023 — Present · Remote</span></div>
+                <ul>
+                    <li>Creation of Test Cases and execution of manual testing.</li>
+                    <li>Development of automation with Cypress and Playwright.</li>
+                    <li>Planning and execution of API testing.</li>
+                    <li>Collaboration with development teams to validate features and identify defects.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="print-experience-heading"><h3>QA Tester · Integrativa Tecnologia e Gestão de Negócios</h3><span>November 2019 — March 2023</span></div>
+                <ul>
+                    <li>Creation and execution of test cases and functional testing.</li>
+                    <li>Test automation and defect communication with technical teams.</li>
+                    <li>Figma prototyping, SQL validation and delivery follow-up.</li>
+                </ul>
+            </article>
+        </section>
+        <section class="print-section">
+            <h2>Technologies and practices</h2>
+            <p><strong>Automation:</strong> Cypress, Playwright · <strong>Testing:</strong> Manual, API, functional, exploratory and regression · <strong>Data:</strong> SQL · <strong>API:</strong> Postman · <strong>Management:</strong> Jira, Trello, Figma · <strong>Version control and CI/CD:</strong> Git, GitHub, GitLab, GitHub Actions · <strong>Methodologies:</strong> Scrum, Kanban, BDD, TDD</p>
+        </section>
+        <section class="print-section print-education">
+            <h2>Education</h2>
+            <ul>
+                <li><strong>Postgraduate Specialization in Software Testing</strong> — Universidade Cruzeiro do Sul — Completed in 2024 · 360 hours</li>
+                <li><strong>IT Management</strong> — FATEC Catanduva — 2021–2023</li>
+                <li><strong>Law Degree</strong> — UNIFIPA — Centro Universitário Padre Albino — 2014–2018</li>
+            </ul>
+        </section>
+    </section>
+
+    <script>
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const savedTheme = localStorage.getItem('cv-theme');
+        root.dataset.theme = savedTheme || 'dark';
+        function updateThemeIcon() { themeIcon.textContent = root.dataset.theme === 'light' ? '◑' : '◐'; }
+        updateThemeIcon();
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            root.dataset.theme = nextTheme;
+            localStorage.setItem('cv-theme', nextTheme);
+            updateThemeIcon();
+        });
+        document.getElementById('print-button').addEventListener('click', () => {
+            const originalTitle = document.title;
+            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
+            window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
+            window.print();
+        });
+    </script>
+    <script src="language-switcher.js"></script>
 </body>
 
 </html>

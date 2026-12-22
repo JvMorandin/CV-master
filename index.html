@@ -1,146 +1,446 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-<html>
+<!doctype html>
+<html lang="pt-BR">
 
 <head>
-    <title>CV</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Currículo de João Vítor Morandin, QA Tester, especialista em testes de software e automação.">
+    <title>João Vítor Morandin | QA Tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Curriculum Vitæ</h1>
+    <div class="noise" aria-hidden="true"></div>
 
-    <ul id="menu">
+    <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Ir para o início">
+            <span class="brand-mark">JM</span>
+            <span>João Morandin</span>
+        </a>
 
-        <div>
-            <li><a href="cv-resumido-PTBR.html">Resumo</a></li>
-            <li class="ativo">Completo</li>
-        </div>
-
-        <div class='Bandeiras' id='bandeiras'>
-            <li class="ativo"><img src="Imagens/Brasil.png" width="25px"></li>
-            <li><a href="cv-completo.html"><img src="Imagens/USA.png" width="20px"></a></li>
-        </div>
-
-
-    </ul>
-
-    <!-- SOBRE MIM -->
-    <div class="secao">
-        <h2>Informações Pessoais</h2>
-        <!-- Nome-->
-        <div id="hcard-João-Vítor-Morandin" class="vcard">
-            <span class="given-name">Joao</span>
-            <span class="additional-name">Vítor</span>
-            <span class="family-name">Morandin</span>
-            <!-- Email e links -->
-            <a class="email" href="mailto:jvmorandin.new@gmail.com">jvmorandin.new@gmail.com</a>
-            <a class="Linkedin" target="_blank" href="https://www.linkedin.com/in/joão-vítor-morandin">Linkedin</a>
-            <a class="url" target="_blank" href="https://www.github.com/JvMorandin">GitHub</a>
-            <span>Celular:(17) 99213-4521</span>
-            <!-- Local -->
-            <div class="adr">
-                <span class="locality">Catanduva,</span>
-                <span class="region">São Paulo</span>
+        <nav class="nav-actions" aria-label="Navegação principal">
+            <div class="mode-switch" role="group" aria-label="Formato do currículo">
+                <a href="cv-resumido-PTBR.html">Resumo</a>
+                <a class="active" href="index.html" aria-current="page">Completo</a>
             </div>
-        </div>
-    </div>
-    <!-- Experiência -->
-    <div class="secao">
-        <h2>Experiência</h2>
-        <p style="margin: 0;"><label>QA Tester</label>Integrativa Tecnologia e Gestão de Negócios - 11/2019 – Até a
-            presente data
-            <br>
-        <p style="margin-left: 20px; margin-top: 0"><label>Função</label>Gestão do time Dev; Criação e Exeução de casos
-            de testes;
-            Prototipagem de novas ferramentas com figma; Automação de Testes com Cypress; Reporte de bug e erros para o
-            time Dev; Testes Post-release/post-implementation.</p>
-        </p>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar tema">
+                <span id="theme-icon" aria-hidden="true">◐</span>
+            </button>
+            <div class="language-picker">
+                <button class="language-button" id="language-toggle" type="button"
+                    aria-label="Alterar idioma" aria-haspopup="menu" aria-expanded="false">
+                    <span aria-hidden="true">🌐</span>
+                    <span class="language-code">PT-BR</span>
+                    <span class="language-caret" aria-hidden="true">⌄</span>
+                </button>
+                <div class="language-menu" id="language-menu" role="menu" aria-label="Escolher idioma">
+                    <button type="button" role="menuitem" data-language="pt-BR">
+                        <span>Português</span><small>BR</small>
+                    </button>
+                    <button type="button" role="menuitem" data-language="en">
+                        <span>English</span><small>US</small>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-        <p style="margin: 0;"><label>Estagiário</label>Ministério Público - 06/2016 - 06/2018
-            <br>
-        <p style="margin-left: 20px; margin-top: 0"><label>Função</label>Auxiliar aos procuradores na produção de peças
-            juridicais; Acompanhamento de diligências; Estudar matérias que lhe competem e consequente proposta de
-            procedimentos; Controlar a movimentação de registros de processos administrativos e judiciais.</p>
-        </p>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="status-dot"></span> Disponível para oportunidades</p>
+                <h1>João Vítor <span>Morandin</span></h1>
+                <p class="role">QA Tester <span>/</span> Garantia de Qualidade</p>
+                <p class="summary">
+                    Especialista em qualidade de software, automação de testes e melhoria de processos,
+                    conectando equipes de desenvolvimento e experiência do usuário.
+                </p>
 
-        <p style="margin: 0;"><label>Estagiário</label>Ceneviva Ceneviva Sociedade de Advogados - 03/2016 05/2016
-            <br>
-        <p style="margin-left: 20px; margin-top: 0"><label>Função</label>Auxiliar aos procuradores na produção de peças
-            juridicais; Acompanhamento de diligências; Estudar matérias que lhe competem e consequente proposta de
-            procedimentos; Controlar a movimentação de registros de processos administrativos e judiciais.</p>
-        </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#experiencia">Ver experiência <span aria-hidden="true">↓</span></a>
+                    <button class="button button-secondary" id="print-button" type="button">Baixar PDF</button>
+                </div>
 
-        <p style="margin: 0;"><label>Estagiário</label>Adriana Ribeiro Sociedade de Advogados - 02/2014 06/2015
-            <br>
-        <p style="margin-left: 20px; margin-top: 0"><label>Função</label>Auxiliar aos procuradores na produção de peças
-            juridicais; Acompanhamento de diligências; Estudar matérias que lhe competem e consequente proposta de
-            procedimentos; Controlar a movimentação de registros de processos administrativos e judiciais.</p>
-        </p>
+                <div class="contact-row" aria-label="Canais de contato">
+                    <a href="mailto:jvmorandin.new@gmail.com">E-mail</a>
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+            </div>
 
-    </div>
-    <!-- Conhecimentos -->
-    <div class="secao">
-        <h2>Conhecimentos</h2>
-        <p>Prototipagem novos recursos usando o FIGMA;</p>
-        <p>Gerenciamento de tarefas da equipe de desenvolvimento;</p>
-        <p>Execução e criação de casos de teste;</p>
-        <p>Automação de testes usando Cypress;</p>
-        <p>Relato de bugs e erros para a equipe de desenvolvimento;</p>
-        <p>Teste pós-lançamento/pós-implementação;</p>
-        <p>Conhecimento em sistema SAJ e processos judiciais;</p>
-        <p>Verificação do banco de dados SQL</p>
-        <p>Conhecimento em JavaScript. C#, HTML, CSS, Delphi</p>
-    </div>
-    <!-- Achievements -->
-    <div class="secao">
-        <h2>Conquistas</h2>
-        <p>Implementação de um sistema de automação de testes no novo projeto web</p>
-        <p>Apresentação do produto aos procuradores do estado (clientes)</p>
-        <p>Integração com o sistema SAJ(TJ/SP) e Pje (TRF3 TRT15) (sistema judiciário)</p>
-        <p>Funcionário responsável pela apresentação em licitação pública</p>
-        <p>Companheiro Paul Harris</p>
+            <aside class="profile-card" aria-label="Resumo profissional">
+                <div class="profile-grid" aria-hidden="true"></div>
+                <img class="profile-monogram" src="Imagens/joao-morandin.jpeg"
+                    alt="Retrato de João Vítor Morandin">
+                <dl>
+                    <div>
+                        <dt>Local</dt>
+                        <dd>Catanduva, SP</dd>
+                    </div>
+                    <div>
+                        <dt>Experiência</dt>
+                        <dd>QA desde 2019</dd>
+                    </div>
+                    <div>
+                        <dt>Idiomas</dt>
+                        <dd>
+                            <span>PT — Nativo</span>
+                            <span>EN — Fluente</span>
+                            <span>JP — Básico</span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Modalidade</dt>
+                        <dd>Remoto</dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
 
-    </div>
-    <!-- Certificados -->
-    <div class="secao">
-        <h2>Certificados</h2>
-        <p><label>Fundamentos de Ux: Entenda a Experiência de Usuário</label><a target="_blank"
-                href="Certificado_UX.html">Certificação</a></li>
-        </p>
+        <section class="metrics" aria-label="Resumo profissional">
+            <article>
+                <strong>6+</strong>
+                <span>Anos de experiência em tecnologia</span>
+            </article>
+            <article>
+                <strong>QA</strong>
+                <span>Automação e testes de software</span>
+            </article>
+            <article>
+                <strong>5</strong>
+                <span>Certificados e especialização</span>
+            </article>
+        </section>
 
-        <p><label>Testes Automáticos + Curso Completo De Destes De Software</label><a target="_blank"
-                href="Certificado_TestesAutomaticos.html">Certificação</a></li>
-        </p>
+        <section class="content-section" id="experiencia">
+            <div class="section-heading">
+                <p>01 / Trajetória</p>
+                <h2>Experiência profissional</h2>
+            </div>
 
-        <p><label>Testes Automatizados Com Cypress - Básico</label><a target="_blank"
-                href="Certificado Testes Automatizados com Cypress - Basico.html">Certificação</a></li>
-        </p>
-        <p><label>Teste de Software: Seja um Expert e Impulsione Sua Carreira</label><a target="_blank"
-                href="Certificado_teste de software seja um expert.html">Certification</a></li>
-        </p>
+            <div class="timeline">
+                <article class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-meta">
+                        <span>Abr 2023 — atual</span>
+                        <span>Remoto</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>QA Analyst</h3>
+                        <p class="company">2Mundos</p>
+                        <p>
+                            Elaboração de Test Cases e execução de testes manuais,
+                            desenvolvimento de automações com Cypress e Playwright e realização de testes de API.
+                            Atuação colaborativa com o time de desenvolvimento para validação de funcionalidades,
+                            identificação de defeitos e garantia da qualidade das entregas.
+                        </p>
+                        <div class="tags">
+                            <span>Cypress</span>
+                            <span>Playwright</span>
+                            <span>Testes de API</span>
+                            <span>Figma</span>
+                            <span>SQL</span>
+                            <span>Testes funcionais</span>
+                        </div>
+                    </div>
+                </article>
 
+                <article class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-meta">
+                        <span>Nov 2019 — Mar 2023</span>
+                        <span>Catanduva, SP</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>QA Tester</h3>
+                        <p class="company">Integrativa Tecnologia e Gestão de Negócios</p>
+                        <p>
+                            Gestão do time de desenvolvimento, criação e execução de casos de teste,
+                            prototipagem no Figma, automação de testes e comunicação de bugs.
+                        </p>
+                    </div>
+                </article>
 
+                <article class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-meta">
+                        <span>Jun 2016 — Jun 2018</span>
+                        <span>Catanduva, SP</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Estagiário</h3>
+                        <p class="company">Ministério Público</p>
+                        <p>
+                            Apoio a procuradores na produção de documentos, acompanhamento de diligências
+                            e controle de processos administrativos e judiciais.
+                        </p>
+                    </div>
+                </article>
 
-    </div>
-    <div class="secao">
-        <h2>Línguas</h2>
+                <article class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-meta">
+                        <span>Mar 2016 — Mai 2016</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Estagiário</h3>
+                        <p class="company">Ceneviva Ceneviva Sociedade de Advogados</p>
+                    </div>
+                </article>
 
-        <p><label>Português</label>Nativo</p>
-        <p><label>Inglês</label>Fluente</p>
+                <article class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-meta">
+                        <span>Fev 2014 — Jun 2015</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Estagiário</h3>
+                        <p class="company">Adriana Ribeiro Sociedade de Advogados</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-    </div>
-    <!-- Graduação -->
-    <div class="secao">
-        <h2>Graduação</h2>
+        <section class="content-section knowledge-section">
+            <div class="section-heading">
+                <p>02 / Toolkit</p>
+                <h2>Conhecimentos</h2>
+            </div>
 
-        <p><label>Gestão de TI</label>FATEC Catanduva - 2021-2023</p>
-        <p><label>Direito</label>UNIFIPA (Centro Universitário Padre Albino) - 2014 - 2018</p>
-    </div>
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <span class="skill-index">01</span>
+                    <h3>Automação</h3>
+                    <p>Cypress, Playwright e automação de testes para projetos web.</p>
+                </article>
+                <article class="skill-card">
+                    <span class="skill-index">02</span>
+                    <h3>Qualidade</h3>
+                    <p>Casos de teste, regressão, bugs e testes pós-lançamento ou pós-implantação.</p>
+                </article>
+                <article class="skill-card">
+                    <span class="skill-index">03</span>
+                    <h3>Produto</h3>
+                    <p>Gestão de demandas, prototipagem no Figma e alinhamento com stakeholders.</p>
+                </article>
+                <article class="skill-card">
+                    <span class="skill-index">04</span>
+                    <h3>Tecnologia</h3>
+                    <p>SQL, JavaScript, C#, HTML, CSS e Delphi.</p>
+                </article>
+            </div>
+        </section>
 
-    <div id="footnote">
-        <p>trabalho em progresso</p>
-    </div>
+        <section class="content-section cert-section">
+            <div class="section-heading">
+                <p>03 / Ferramentas</p>
+                <h2>Tecnologias e práticas</h2>
+            </div>
+
+            <div class="tool-grid">
+                <article>
+                    <p>Automação e dados</p>
+                    <div class="tags">
+                        <span>Playwright</span>
+                        <span>Cypress</span>
+                        <span>SQL</span>
+                    </div>
+                </article>
+                <article>
+                    <p>Testes de API</p>
+                    <div class="tags">
+                        <span>Postman</span>
+                        <span>Cypress</span>
+                    </div>
+                </article>
+                <article>
+                    <p>Gestão e documentação</p>
+                    <div class="tags">
+                        <span>Jira</span>
+                        <span>Trello</span>
+                        <span>Figma</span>
+                    </div>
+                </article>
+                <article>
+                    <p>Versionamento e CI/CD</p>
+                    <div class="tags">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>GitLab</span>
+                        <span>GitHub Actions</span>
+                    </div>
+                </article>
+                <article>
+                    <p>Metodologias e testes</p>
+                    <div class="tags">
+                        <span>Scrum</span>
+                        <span>Kanban</span>
+                        <span>Teste exploratório</span>
+                        <span>BDD</span>
+                        <span>TDD</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <p>03 / Certificações</p>
+                <h2>Aprendizado contínuo</h2>
+            </div>
+
+            <div class="cert-grid">
+                <article>
+                    <span>PÓS-GRADUAÇÃO</span>
+                    <h3>Testes de Software</h3>
+                    <p>Universidade Cruzeiro do Sul — 360 horas</p>
+                </article>
+                <article>
+                    <span>UX</span>
+                    <h3>Fundamentos de UX</h3>
+                    <p>Entenda a Experiência do Usuário</p>
+                </article>
+                <article>
+                    <span>QA</span>
+                    <h3>Testes Automáticos</h3>
+                    <p>Curso completo de testes de software</p>
+                </article>
+                <article>
+                    <span>WEB</span>
+                    <h3>Cypress</h3>
+                    <p>Testes automatizados — básico</p>
+                </article>
+                <article>
+                    <span>QA</span>
+                    <h3>Teste de Software</h3>
+                    <p>Seja um Expert e Impulsione Sua Carreira</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section final-grid">
+            <div>
+                <div class="section-heading">
+                    <p>04 / Formação</p>
+                    <h2>Educação</h2>
+                </div>
+                <div class="education-list">
+                    <article>
+                        <span>Concluída em 31/10/2024</span>
+                        <h3>Pós-graduação em Testes de Software</h3>
+                        <p>Universidade Cruzeiro do Sul — 360 horas</p>
+                    </article>
+                    <article>
+                        <span>2021 — 2023</span>
+                        <h3>Gestão de TI</h3>
+                        <p>FATEC Catanduva</p>
+                    </article>
+                    <article>
+                        <span>2014 — 2018</span>
+                        <h3>Direito</h3>
+                        <p>UNIFIPA — Centro Universitário Padre Albino</p>
+                    </article>
+                </div>
+            </div>
+
+            <aside class="contact-card">
+                <p class="eyebrow">Vamos conversar</p>
+                <h2>Interessado em adicionar qualidade ao seu produto?</h2>
+                <a class="button button-primary" href="mailto:jvmorandin.new@gmail.com">Enviar e-mail</a>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>João Vítor Morandin</p>
+        <p>QA Tester / Brasil</p>
+    </footer>
+
+    <section class="print-cv" id="print-cv" aria-label="Currículo para PDF">
+        <header class="print-header">
+            <h1>João Vítor Morandin</h1>
+            <p class="print-role">QA Analyst</p>
+            <p>Catanduva, SP · Trabalho remoto</p>
+            <p>jvmorandin.new@gmail.com · WhatsApp: +55 (17) 99213-4521 · linkedin.com/in/joão-vítor-morandin · github.com/JvMorandin</p>
+            <p>PT — Nativo · EN — Fluente · JP — Básico</p>
+        </header>
+        <section class="print-section">
+            <h2>Resumo profissional</h2>
+            <p>QA Analyst com atuação desde 2019 em testes manuais, automatizados e de API. Experiência com Cypress, Playwright, SQL e Postman, além de trabalho colaborativo com equipes de desenvolvimento, prototipagem no Figma e garantia da qualidade das entregas.</p>
+        </section>
+        <section class="print-section">
+            <h2>Experiência profissional</h2>
+            <article>
+                <div class="print-experience-heading"><h3>QA Analyst · 2Mundos</h3><span>Abril de 2023 — Atual · Remoto</span></div>
+                <ul>
+                    <li>Elaboração de Test Cases e execução de testes manuais.</li>
+                    <li>Desenvolvimento de automações com Cypress e Playwright.</li>
+                    <li>Planejamento e execução de testes de API.</li>
+                    <li>Colaboração com desenvolvimento para validação de funcionalidades e identificação de defeitos.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="print-experience-heading"><h3>QA Tester · Integrativa Tecnologia e Gestão de Negócios</h3><span>Novembro de 2019 — Março de 2023</span></div>
+                <ul>
+                    <li>Criação e execução de casos de teste e testes funcionais.</li>
+                    <li>Automação de testes e comunicação de defeitos às equipes técnicas.</li>
+                    <li>Prototipagem no Figma, validação em SQL e acompanhamento de entregas.</li>
+                </ul>
+            </article>
+        </section>
+        <section class="print-section">
+            <h2>Tecnologias e práticas</h2>
+            <p><strong>Automação:</strong> Cypress, Playwright · <strong>Testes:</strong> Manual, API, funcional, exploratório e regressão · <strong>Dados:</strong> SQL · <strong>API:</strong> Postman · <strong>Gestão:</strong> Jira, Trello, Figma · <strong>Versionamento e CI/CD:</strong> Git, GitHub, GitLab, GitHub Actions · <strong>Metodologias:</strong> Scrum, Kanban, BDD, TDD</p>
+        </section>
+        <section class="print-section print-education">
+            <h2>Formação</h2>
+            <ul>
+                <li><strong>Pós-graduação em Testes de Software</strong> — Universidade Cruzeiro do Sul — Conclusão em 2024 · 360 horas</li>
+                <li><strong>Gestão de TI</strong> — FATEC Catanduva — 2021–2023</li>
+                <li><strong>Direito</strong> — UNIFIPA — Centro Universitário Padre Albino — 2014–2018</li>
+            </ul>
+        </section>
+    </section>
+
+    <script>
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const savedTheme = localStorage.getItem('cv-theme');
+
+        root.dataset.theme = savedTheme || 'dark';
+
+        function updateThemeIcon() {
+            themeIcon.textContent = root.dataset.theme === 'light' ? '◑' : '◐';
+        }
+
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            root.dataset.theme = nextTheme;
+            localStorage.setItem('cv-theme', nextTheme);
+            updateThemeIcon();
+        });
+
+        const printButton = document.getElementById('print-button');
+
+        printButton.addEventListener('click', () => {
+            const originalTitle = document.title;
+            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
+            window.addEventListener('afterprint', () => {
+                document.title = originalTitle;
+            }, { once: true });
+            window.print();
+        });
+    </script>
+    <script src="language-switcher.js"></script>
 </body>
 
 </html>

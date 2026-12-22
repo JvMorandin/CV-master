@@ -7,11 +7,22 @@
     <meta name="description"
         content="Currículo de João Vítor Morandin, QA Tester, especialista em testes de software e automação.">
     <title>João Vítor Morandin | QA Tester</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://jvmorandin.github.io/CV-master/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="João Vítor Morandin">
+    <meta property="og:title" content="João Vítor Morandin | QA Tester">
+    <meta property="og:description" content="Currículo profissional de QA Analyst, testes manuais, automação, Cypress, Playwright e testes de API.">
+    <meta property="og:url" content="https://jvmorandin.github.io/CV-master/">
+    <meta property="og:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="João Vítor Morandin | QA Tester">
+    <meta name="twitter:description" content="Currículo profissional de QA Analyst, testes manuais, automação, Cypress, Playwright e testes de API.">
+    <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
+    <link rel="icon" type="image/png" href="Imagens/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261222-2">
 </head>
 
 <body>
@@ -50,6 +61,37 @@
         </nav>
     </header>
 
+    <nav class="section-nav" aria-label="Navegação por seção">
+        <a href="#inicio" class="active" aria-label="Ir para o início"><span>01</span><small>Início</small></a>
+        <a href="#experiencia" aria-label="Ir para experiência"><span>02</span><small>Experiência</small></a>
+        <a href="#conhecimentos" aria-label="Ir para conhecimentos"><span>03</span><small>Conhecimentos</small></a>
+        <a href="#ferramentas" aria-label="Ir para ferramentas"><span>04</span><small>Ferramentas</small></a>
+        <a href="#certificacoes" aria-label="Ir para certificações"><span>05</span><small>Certificações</small></a>
+        <a href="#formacao" aria-label="Ir para formação"><span>06</span><small>Formação</small></a>
+    </nav>
+
+    <button class="mobile-menu-button" id="mobile-menu-button" type="button"
+        aria-label="Abrir menu de seções" aria-controls="mobile-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-header">
+            <strong>Navegar</strong>
+            <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Fechar menu">×</button>
+        </div>
+        <nav aria-label="Navegação por seção no celular">
+            <a href="#inicio" class="active"><span>01</span><small>Início</small></a>
+            <a href="#experiencia"><span>02</span><small>Experiência</small></a>
+            <a href="#conhecimentos"><span>03</span><small>Conhecimentos</small></a>
+            <a href="#ferramentas"><span>04</span><small>Ferramentas</small></a>
+            <a href="#certificacoes"><span>05</span><small>Certificações</small></a>
+            <a href="#formacao"><span>06</span><small>Formação</small></a>
+        </nav>
+    </aside>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao início">↑</button>
+
     <main>
         <section class="hero" id="inicio">
             <div class="hero-copy">
@@ -67,17 +109,22 @@
                 </div>
 
                 <div class="contact-row" aria-label="Canais de contato">
-                    <a href="mailto:jvmorandin.new@gmail.com">E-mail</a>
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
-                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
-                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
+                    <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                        aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
+                        aria-label="Copiar número do WhatsApp" title="Copiar WhatsApp">⧉</button>
+                    <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
 
             <aside class="profile-card" aria-label="Resumo profissional">
                 <div class="profile-grid" aria-hidden="true"></div>
                 <img class="profile-monogram" src="Imagens/joao-morandin.jpeg"
-                    alt="Retrato de João Vítor Morandin">
+                    alt="Retrato de João Vítor Morandin" width="360" height="480"
+                    decoding="async" fetchpriority="high">
                 <dl>
                     <div>
                         <dt>Local</dt>
@@ -118,7 +165,7 @@
             </article>
         </section>
 
-        <section class="content-section" id="experiencia">
+        <section class="content-section" id="experiencia" data-reveal>
             <div class="section-heading">
                 <p>01 / Trajetória</p>
                 <h2>Experiência profissional</h2>
@@ -207,7 +254,7 @@
             </div>
         </section>
 
-        <section class="content-section knowledge-section">
+        <section class="content-section knowledge-section" id="conhecimentos" data-reveal>
             <div class="section-heading">
                 <p>02 / Toolkit</p>
                 <h2>Conhecimentos</h2>
@@ -237,7 +284,7 @@
             </div>
         </section>
 
-        <section class="content-section cert-section">
+        <section class="content-section cert-section" id="ferramentas" data-reveal>
             <div class="section-heading">
                 <p>03 / Ferramentas</p>
                 <h2>Tecnologias e práticas</h2>
@@ -289,7 +336,7 @@
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section" id="certificacoes" data-reveal>
             <div class="section-heading">
                 <p>03 / Certificações</p>
                 <h2>Aprendizado contínuo</h2>
@@ -324,7 +371,7 @@
             </div>
         </section>
 
-        <section class="content-section final-grid">
+        <section class="content-section final-grid" id="formacao" data-reveal>
             <div>
                 <div class="section-heading">
                     <p>04 / Formação</p>
@@ -352,7 +399,16 @@
             <aside class="contact-card">
                 <p class="eyebrow">Vamos conversar</p>
                 <h2>Interessado em adicionar qualidade ao seu produto?</h2>
-                <a class="button button-primary" href="mailto:jvmorandin.new@gmail.com">Enviar e-mail</a>
+                <div class="contact-card-actions">
+                    <a class="button button-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                    <div class="contact-card-secondary">
+                        <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
+                        <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                            aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
+                        <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
             </aside>
         </section>
     </main>
@@ -429,18 +485,90 @@
             updateThemeIcon();
         });
 
-        const printButton = document.getElementById('print-button');
+        const sectionLinks = [...document.querySelectorAll('.section-nav a')];
+        const sectionTargets = sectionLinks
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+        const backToTop = document.getElementById('back-to-top');
 
-        printButton.addEventListener('click', () => {
-            const originalTitle = document.title;
-            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
-            window.addEventListener('afterprint', () => {
-                document.title = originalTitle;
-            }, { once: true });
-            window.print();
+        let activeSectionFrame;
+
+        function updateActiveSection() {
+            const marker = window.innerHeight * 0.35;
+            let activeTarget = sectionTargets[0];
+
+            sectionTargets.forEach(target => {
+                if (target.getBoundingClientRect().top <= marker) {
+                    activeTarget = target;
+                }
+            });
+
+            sectionLinks.forEach(link => {
+                link.classList.toggle(
+                    'active',
+                    link.getAttribute('href') === `#${activeTarget.id}`
+                );
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            cancelAnimationFrame(activeSectionFrame);
+            activeSectionFrame = requestAnimationFrame(updateActiveSection);
+            backToTop.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+        updateActiveSection();
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+
+        const revealElements = [...document.querySelectorAll('[data-reveal]')];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealElements.forEach(element => element.classList.add('revealed'));
+        } else {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            revealElements.forEach(element => revealObserver.observe(element));
+        }
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileLinks = [...mobileDrawer.querySelectorAll('a')];
+
+        function setMobileMenu(open) {
+            mobileMenuButton.classList.toggle('open', open);
+            mobileMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileDrawer.classList.toggle('open', open);
+            mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            mobileBackdrop.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        mobileMenuButton.addEventListener('click', () => {
+            setMobileMenu(!mobileDrawer.classList.contains('open'));
+        });
+        mobileMenuClose.addEventListener('click', () => setMobileMenu(false));
+        mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setMobileMenu(false);
+        });
+
     </script>
-    <script src="language-switcher.js"></script>
+    <script src="language-switcher.js?v=20261222-2"></script>
 </body>
 
 </html>

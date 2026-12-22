@@ -129,6 +129,165 @@
             picker.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
             toggle.focus();
+            closePdfPreview();
         }
     });
+
+    let toast = document.querySelector('.feedback-toast');
+
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'feedback-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+    }
+
+    let toastTimeout;
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(function () {
+            toast.classList.remove('visible');
+        }, 2200);
+    }
+
+    function fallbackCopy(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(input);
+        return copied;
+    }
+
+    async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+        return fallbackCopy(text);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const text = button.dataset.copy;
+            const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+
+            try {
+                await copyText(text);
+                button.classList.add('copied');
+
+                if (button.classList.contains('resume-copy')) {
+                    const originalText = button.textContent;
+                    button.textContent = isEnglish ? 'Copied' : 'Copiado';
+                    window.setTimeout(function () {
+                        button.textContent = originalText;
+                        button.classList.remove('copied');
+                    }, 1800);
+                } else {
+                    window.setTimeout(function () {
+                        button.classList.remove('copied');
+                    }, 1800);
+                }
+
+                showToast(
+                    text.includes('@')
+                        ? (isEnglish ? 'Email copied' : 'E-mail copiado')
+                        : (isEnglish ? 'WhatsApp number copied' : 'WhatsApp copiado')
+                );
+            } catch (error) {
+                showToast(isEnglish ? 'Could not copy' : 'Não foi possível copiar');
+            }
+        });
+    });
+
+    const printButton = document.getElementById('print-button');
+    if (printButton) {
+        printButton.addEventListener('click', function () {
+            const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+            openPdfPreview(isEnglish);
+        });
+    }
+
+    function openPdfPreview(isEnglish) {
+        let modal = document.querySelector('.pdf-preview-modal');
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.className = 'pdf-preview-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', isEnglish ? 'PDF preview' : 'Prévia do PDF');
+            modal.innerHTML =
+                '<div class="pdf-preview-backdrop" data-pdf-close></div>' +
+                '<section class="pdf-preview-shell">' +
+                    '<header class="pdf-preview-toolbar">' +
+                        '<div>' +
+                            '<strong class="pdf-preview-title"></strong>' +
+                            '<small class="pdf-preview-meta"></small>' +
+                        '</div>' +
+                        '<div class="pdf-preview-actions">' +
+                            '<button type="button" class="pdf-preview-close" data-pdf-close></button>' +
+                            '<button type="button" class="pdf-preview-print"></button>' +
+                        '</div>' +
+                    '</header>' +
+                    '<div class="pdf-preview-scroll">' +
+                        '<div class="pdf-preview-sheet"></div>' +
+                    '</div>' +
+                '</section>';
+            document.body.appendChild(modal);
+        }
+
+        const source = document.getElementById('print-cv');
+        const sheet = modal.querySelector('.pdf-preview-sheet');
+        sheet.replaceChildren();
+
+        if (source) {
+            const preview = source.cloneNode(true);
+            preview.removeAttribute('id');
+            preview.setAttribute('aria-hidden', 'false');
+            sheet.appendChild(preview);
+        }
+
+        modal.querySelector('.pdf-preview-title').textContent =
+            isEnglish ? 'PDF Preview' : 'Prévia do PDF';
+        modal.querySelector('.pdf-preview-meta').textContent =
+            (isEnglish ? 'A4 · 1 page · ' : 'A4 · 1 página · ') +
+            (isEnglish ? 'English' : 'Português');
+        modal.querySelector('.pdf-preview-close').textContent =
+            isEnglish ? 'Close' : 'Fechar';
+        modal.querySelector('.pdf-preview-print').textContent =
+            isEnglish ? 'Print / Save PDF' : 'Imprimir / Salvar PDF';
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        modal.querySelectorAll('[data-pdf-close]').forEach(function (element) {
+            element.onclick = closePdfPreview;
+        });
+
+        modal.querySelector('.pdf-preview-print').onclick = function () {
+            const originalTitle = document.title;
+            document.title = 'Joao-Vitor-Morandin-QA-Analyst';
+            window.addEventListener('afterprint', function () {
+                document.title = originalTitle;
+            }, { once: true });
+            closePdfPreview();
+            window.print();
+        };
+    }
+
+    function closePdfPreview() {
+        const modal = document.querySelector('.pdf-preview-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
 })();

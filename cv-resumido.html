@@ -57,8 +57,16 @@
             </div>
             <div class="resume-contact" aria-label="Contact channels">
                 <p>Catanduva, SP · Remote work</p>
-                <a href="mailto:jvmorandin.new@gmail.com">jvmorandin.new@gmail.com</a>
-                <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp: +55 (17) 99213-4521</a>
+                <div class="resume-contact-action">
+                    <a href="mailto:jvmorandin.new@gmail.com">Email</a>
+                    <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                        aria-label="Copy email address" title="Copy email">⧉</button>
+                </div>
+                <div class="resume-contact-action">
+                    <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
+                        aria-label="Copy WhatsApp number" title="Copy WhatsApp">⧉</button>
+                </div>
                 <div>
                     <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
                     <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
@@ -67,7 +75,7 @@
             </div>
         </section>
 
-        <section class="resume-section">
+        <section class="resume-section" data-reveal>
             <div class="resume-section-heading">
                 <span>01</span>
                 <h2>Professional summary</h2>
@@ -219,6 +227,24 @@
             window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
             window.print();
         });
+
+        const revealElements = [...document.querySelectorAll('[data-reveal]')];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealElements.forEach(element => element.classList.add('revealed'));
+        } else {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            revealElements.forEach(element => revealObserver.observe(element));
+        }
     </script>
     <script src="language-switcher.js"></script>
 </body>

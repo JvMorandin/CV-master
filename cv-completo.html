@@ -48,6 +48,37 @@
         </nav>
     </header>
 
+    <nav class="section-nav" aria-label="Section navigation">
+        <a href="#inicio" class="active" aria-label="Go to top"><span>01</span><small>Top</small></a>
+        <a href="#experience" aria-label="Go to experience"><span>02</span><small>Experience</small></a>
+        <a href="#knowledge" aria-label="Go to knowledge"><span>03</span><small>Knowledge</small></a>
+        <a href="#tools" aria-label="Go to tools"><span>04</span><small>Tools</small></a>
+        <a href="#certifications" aria-label="Go to certifications"><span>05</span><small>Certificates</small></a>
+        <a href="#education" aria-label="Go to education"><span>06</span><small>Education</small></a>
+    </nav>
+
+    <button class="mobile-menu-button" id="mobile-menu-button" type="button"
+        aria-label="Open section menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-header">
+            <strong>Navigate</strong>
+            <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <nav aria-label="Section navigation on mobile">
+            <a href="#inicio" class="active"><span>01</span><small>Top</small></a>
+            <a href="#experience"><span>02</span><small>Experience</small></a>
+            <a href="#knowledge"><span>03</span><small>Knowledge</small></a>
+            <a href="#tools"><span>04</span><small>Tools</small></a>
+            <a href="#certifications"><span>05</span><small>Certificates</small></a>
+            <a href="#education"><span>06</span><small>Education</small></a>
+        </nav>
+    </aside>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
     <main>
         <section class="hero" id="inicio">
             <div class="hero-copy">
@@ -64,7 +95,11 @@
                 </div>
                 <div class="contact-row" aria-label="Contact channels">
                     <a href="mailto:jvmorandin.new@gmail.com">Email</a>
+                    <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                        aria-label="Copy email address" title="Copy email">⧉</button>
                     <a href="https://wa.me/5517992134521" target="_blank" rel="noreferrer">WhatsApp</a>
+                    <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
+                        aria-label="Copy WhatsApp number" title="Copy WhatsApp">⧉</button>
                     <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noreferrer">LinkedIn</a>
                     <a href="https://www.github.com/JvMorandin" target="_blank" rel="noreferrer">GitHub</a>
                 </div>
@@ -89,7 +124,7 @@
             <article><strong>5</strong><span>Certificates and specialization</span></article>
         </section>
 
-        <section class="content-section" id="experience">
+        <section class="content-section" id="experience" data-reveal>
             <div class="section-heading">
                 <p>01 / Career</p>
                 <h2>Professional experience</h2>
@@ -152,7 +187,7 @@
             </div>
         </section>
 
-        <section class="content-section knowledge-section">
+        <section class="content-section knowledge-section" id="knowledge" data-reveal>
             <div class="section-heading">
                 <p>02 / Toolkit</p>
                 <h2>Knowledge</h2>
@@ -165,7 +200,7 @@
             </div>
         </section>
 
-        <section class="content-section cert-section">
+        <section class="content-section cert-section" id="tools" data-reveal>
             <div class="section-heading">
                 <p>03 / Tools</p>
                 <h2>Technologies and practices</h2>
@@ -217,7 +252,7 @@
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section" id="certifications" data-reveal>
             <div class="section-heading">
                 <p>03 / Certifications</p>
                 <h2>Continuous learning</h2>
@@ -231,7 +266,7 @@
             </div>
         </section>
 
-        <section class="content-section final-grid">
+        <section class="content-section final-grid" id="education" data-reveal>
             <div>
                 <div class="section-heading">
                     <p>04 / Education</p>
@@ -313,6 +348,89 @@
             localStorage.setItem('cv-theme', nextTheme);
             updateThemeIcon();
         });
+
+        const sectionLinks = [...document.querySelectorAll('.section-nav a')];
+        const sectionTargets = sectionLinks
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+        const backToTop = document.getElementById('back-to-top');
+
+        let activeSectionFrame;
+
+        function updateActiveSection() {
+            const marker = window.innerHeight * 0.35;
+            let activeTarget = sectionTargets[0];
+
+            sectionTargets.forEach(target => {
+                if (target.getBoundingClientRect().top <= marker) {
+                    activeTarget = target;
+                }
+            });
+
+            sectionLinks.forEach(link => {
+                link.classList.toggle(
+                    'active',
+                    link.getAttribute('href') === `#${activeTarget.id}`
+                );
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            cancelAnimationFrame(activeSectionFrame);
+            activeSectionFrame = requestAnimationFrame(updateActiveSection);
+            backToTop.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+        updateActiveSection();
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const revealElements = [...document.querySelectorAll('[data-reveal]')];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealElements.forEach(element => element.classList.add('revealed'));
+        } else {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            revealElements.forEach(element => revealObserver.observe(element));
+        }
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileLinks = [...mobileDrawer.querySelectorAll('a')];
+
+        function setMobileMenu(open) {
+            mobileMenuButton.classList.toggle('open', open);
+            mobileMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileDrawer.classList.toggle('open', open);
+            mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            mobileBackdrop.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        mobileMenuButton.addEventListener('click', () => {
+            setMobileMenu(!mobileDrawer.classList.contains('open'));
+        });
+        mobileMenuClose.addEventListener('click', () => setMobileMenu(false));
+        mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setMobileMenu(false);
+        });
+
         const printButton = document.getElementById('print-button');
 
         printButton.addEventListener('click', () => {

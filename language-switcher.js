@@ -131,4 +131,87 @@
             toggle.focus();
         }
     });
+
+    let toast = document.querySelector('.feedback-toast');
+
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'feedback-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+    }
+
+    let toastTimeout;
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(function () {
+            toast.classList.remove('visible');
+        }, 2200);
+    }
+
+    function fallbackCopy(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(input);
+        return copied;
+    }
+
+    async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+        return fallbackCopy(text);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const text = button.dataset.copy;
+            const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+
+            try {
+                await copyText(text);
+                button.classList.add('copied');
+
+                if (button.classList.contains('resume-copy')) {
+                    const originalText = button.textContent;
+                    button.textContent = isEnglish ? 'Copied' : 'Copiado';
+                    window.setTimeout(function () {
+                        button.textContent = originalText;
+                        button.classList.remove('copied');
+                    }, 1800);
+                } else {
+                    window.setTimeout(function () {
+                        button.classList.remove('copied');
+                    }, 1800);
+                }
+
+                showToast(
+                    text.includes('@')
+                        ? (isEnglish ? 'Email copied' : 'E-mail copiado')
+                        : (isEnglish ? 'WhatsApp number copied' : 'WhatsApp copiado')
+                );
+            } catch (error) {
+                showToast(isEnglish ? 'Could not copy' : 'Não foi possível copiar');
+            }
+        });
+    });
+
+    const printButton = document.getElementById('print-button');
+    if (printButton) {
+        printButton.addEventListener('click', function () {
+            const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+            showToast(isEnglish ? 'Preparing PDF' : 'Preparando PDF');
+        });
+    }
 })();

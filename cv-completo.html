@@ -2,9 +2,11 @@
 <html lang="en">
 
 <head>
+    <!-- Metadados básicos e cor da barra do navegador no mobile -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Curriculum vitae of João Vítor Morandin, QA Analyst with experience in manual, exploratory, regression and API testing.">
+    <meta name="theme-color" content="#08080e">
     <title>João Vítor Morandin | QA Analyst</title>
     <link rel="canonical" href="https://jvmorandin.github.io/CV-master/cv-completo.html">
     <meta property="og:type" content="website">
@@ -21,31 +23,43 @@
     <meta name="twitter:description" content="Complete professional resume of QA Analyst, software testing, automation and API testing.">
     <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
     <link rel="icon" type="image/png" href="Imagens/favicon.png">
-    <link rel="stylesheet" href="style.css?v=20261222-2">
+    <!-- Tipografia (Google Fonts) + folha de estilos principal (atualize ?v= ao alterar CSS/JS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261230-8">
 </head>
 
 <body>
-    <div class="noise" aria-hidden="true"></div>
-
+    <!-- Cabeçalho fixo: nome, atalhos de seção (desktop), troca Short/Complete e idioma -->
     <header class="topbar">
-        <a class="brand" href="#inicio" aria-label="Go to top">
-            <span class="brand-mark">JM</span>
-            <span>João Morandin</span>
-        </a>
-        <nav class="nav-actions" aria-label="Main navigation">
+        <a class="brand" href="#inicio">João Vítor Morandin</a>
+
+        <nav class="section-links" aria-label="Resume sections">
+            <a href="#experience" class="active">Experience</a>
+            <a href="#tools">Tools</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education">Education</a>
+        </nav>
+
+        <div class="nav-actions">
             <div class="mode-switch" role="group" aria-label="Resume format">
                 <a href="cv-resumido.html">Short</a>
                 <a class="active" href="cv-completo.html" aria-current="page">Complete</a>
             </div>
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme">
-                <span id="theme-icon" aria-hidden="true">◐</span>
-            </button>
             <div class="language-picker">
                 <button class="language-button" id="language-toggle" type="button"
                     aria-label="Change language" aria-haspopup="menu" aria-expanded="false">
-                    <span aria-hidden="true">🌐</span>
+                    <svg class="icon-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18"></path>
+                        <path d="M12 3a14 14 0 0 1 0 18"></path>
+                        <path d="M12 3a14 14 0 0 0 0 18"></path>
+                    </svg>
                     <span class="language-code">EN</span>
-                    <span class="language-caret" aria-hidden="true">⌄</span>
+                    <svg class="language-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
                 </button>
                 <div class="language-menu" id="language-menu" role="menu" aria-label="Choose language">
                     <button type="button" role="menuitem" data-language="pt-BR">
@@ -56,96 +70,141 @@
                     </button>
                 </div>
             </div>
-        </nav>
+            <button class="mobile-menu-button" id="mobile-menu-button" type="button"
+                aria-label="Open section menu" aria-controls="mobile-drawer" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
-    <nav class="section-nav" aria-label="Section navigation">
-        <a href="#inicio" class="active" aria-label="Go to top"><span>01</span><small>Top</small></a>
-        <a href="#experience" aria-label="Go to experience"><span>02</span><small>Experience</small></a>
-        <a href="#knowledge" aria-label="Go to knowledge"><span>03</span><small>Knowledge</small></a>
-        <a href="#tools" aria-label="Go to tools"><span>04</span><small>Tools</small></a>
-        <a href="#certifications" aria-label="Go to certifications"><span>05</span><small>Certificates</small></a>
-        <a href="#education" aria-label="Go to education"><span>06</span><small>Education</small></a>
-    </nav>
-
-    <button class="mobile-menu-button" id="mobile-menu-button" type="button"
-        aria-label="Open section menu" aria-controls="mobile-drawer" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
+    <!-- Menu lateral mobile (substitui os atalhos de seção abaixo de 960px) -->
     <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
         <div class="mobile-drawer-header">
-            <strong>Navigate</strong>
+            <span>Navigation</span>
             <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Close menu">×</button>
         </div>
         <nav aria-label="Section navigation on mobile">
-            <a href="#inicio" class="active"><span>01</span><small>Top</small></a>
-            <a href="#experience"><span>02</span><small>Experience</small></a>
-            <a href="#knowledge"><span>03</span><small>Knowledge</small></a>
-            <a href="#tools"><span>04</span><small>Tools</small></a>
-            <a href="#certifications"><span>05</span><small>Certificates</small></a>
-            <a href="#education"><span>06</span><small>Education</small></a>
+            <a href="#inicio" class="active">Top</a>
+            <a href="#experience">Experience</a>
+            <a href="#tools">Tools</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education">Education</a>
+            <a href="cv-resumido.html">Short version</a>
         </nav>
     </aside>
 
-    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+        </svg>
+    </button>
 
     <main>
+        <!-- Abertura (Hero): apresentação principal, ações e retrato lateral -->
         <section class="hero" id="inicio">
             <div class="hero-copy">
-                <p class="eyebrow"><span class="status-dot"></span> Available for opportunities</p>
-                <h1>João Vítor <span>Morandin</span></h1>
-                <p class="role">QA Analyst <span>/</span> Quality Assurance</p>
-                <p class="summary">
-                    QA Analyst with 6+ years of experience in manual, exploratory and regression testing,
-                    REST API testing with Postman, E2E automation with Playwright and Cypress in JavaScript,
-                    SQL validation and product/UX analysis with Figma. Fluent in English.
+                <p class="hero-kicker">
+                    <span class="kicker-mark" aria-hidden="true"></span>
+                    <span>Catanduva, SP · Remote · Open to opportunities</span>
                 </p>
+                <h1>João Vítor Morandin</h1>
+                <p class="role">QA Analyst — Software Quality Assurance</p>
+                <p class="summary">
+                    Working in quality assurance for web applications since 2019: manual, exploratory
+                    and regression testing, REST API testing with Postman, E2E automation with
+                    Playwright and Cypress in JavaScript, SQL validation and product/UX support through
+                    Figma prototyping. Fluent in English.
+                </p>
+
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
-                    <button class="button button-secondary" id="print-button" type="button">Download PDF</button>
+                    <button class="button button-primary" id="print-button" type="button">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 3v12"></path>
+                            <path d="m7 10 5 5 5-5"></path>
+                            <path d="M5 21h14"></path>
+                        </svg>
+                        Download PDF
+                    </button>
+                    <a class="button button-secondary" href="#experience">
+                        View experience
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </a>
                 </div>
+
                 <div class="contact-row" aria-label="Contact channels">
-                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-                    <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
-                        aria-label="Copy email address" title="Copy email">⧉</button>
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
-                        aria-label="Copy WhatsApp number" title="Copy WhatsApp">⧉</button>
+                    <span class="contact-item">
+                        <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+                        <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                            aria-label="Copy email address" title="Copy email">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </span>
+                    <span class="contact-item">
+                        <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
+                            aria-label="Copy WhatsApp number" title="Copy WhatsApp">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </span>
                     <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
 
-            <aside class="profile-card" aria-label="Professional summary">
-                <div class="profile-grid" aria-hidden="true"></div>
-                <img class="profile-monogram" src="Imagens/joao-morandin.jpeg"
-                    alt="Portrait of João Vítor Morandin" width="360" height="480"
-                    decoding="async" fetchpriority="high">
-                <dl>
-                    <div><dt>Location</dt><dd>Catanduva, SP</dd></div>
-                    <div><dt>Experience</dt><dd>QA since 2019</dd></div>
-                    <div><dt>Languages</dt><dd><span>PT — Native</span><span>EN — Fluent</span><span>JP — Basic</span></dd></div>
-                    <div><dt>Work mode</dt><dd>Remote</dd></div>
+            <!-- Coluna direita: retrato editorial e resumo rápido de dados -->
+            <aside class="profile-dossier" aria-label="General information">
+                <div class="profile-frame">
+                    <img class="profile-photo" src="Imagens/joao-morandin.jpeg"
+                        alt="Portrait of João Vítor Morandin" width="360" height="480"
+                        decoding="async" fetchpriority="high">
+                </div>
+                <dl class="profile-meta">
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Catanduva, SP</dd>
+                    </div>
+                    <div>
+                        <dt>Experience</dt>
+                        <dd>QA since 2019</dd>
+                    </div>
+                    <div>
+                        <dt>Work mode</dt>
+                        <dd>Remote</dd>
+                    </div>
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>
+                            <span>PT — Native</span>
+                            <span>EN — Fluent</span>
+                            <span>JP — Basic</span>
+                        </dd>
+                    </div>
                 </dl>
             </aside>
         </section>
 
-        <section class="metrics" aria-label="Professional summary">
-            <article><strong>6+</strong><span>Years in QA</span></article>
-            <article><strong>QA</strong><span>Automation and software testing</span></article>
-            <article><strong>5</strong><span>Certificates and specialization</span></article>
-        </section>
-
-        <section class="content-section" id="experience" data-reveal>
+        <!-- Experiências profissionais em ordem cronológica reversa -->
+        <section class="content-section" id="experience">
             <div class="section-heading">
-                <p>02 / Career</p>
+                <p class="section-label">Career</p>
                 <h2>Professional experience</h2>
             </div>
+
             <div class="timeline">
                 <article class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-meta"><span>Apr 2023 — present</span><span>Remote</span></div>
+                    <div class="timeline-meta">
+                        <span>Apr 2023 — present</span>
+                        <span>Remote</span>
+                    </div>
                     <div class="timeline-content">
                         <h3>QA Analyst</h3>
                         <p class="company">2Mundos</p>
@@ -156,12 +215,22 @@
                             SQL validation, requirements analysis and structured bug reporting and defect tracking in
                             Jira and GitLab.
                         </p>
-                        <div class="tags"><span>Cypress</span><span>Playwright</span><span>REST API testing</span><span>Figma</span><span>SQL</span><span>Functional testing</span></div>
+                        <div class="tags">
+                            <span>Playwright</span>
+                            <span>Cypress</span>
+                            <span>REST API</span>
+                            <span>SQL</span>
+                            <span>Figma</span>
+                            <span>Jira / GitLab</span>
+                        </div>
                     </div>
                 </article>
+
                 <article class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-meta"><span>Nov 2019 — Mar 2023</span><span>Catanduva, SP</span></div>
+                    <div class="timeline-meta">
+                        <span>Nov 2019 — Mar 2023</span>
+                        <span>Catanduva, SP</span>
+                    </div>
                     <div class="timeline-content">
                         <h3>QA Analyst</h3>
                         <p class="company">Integrativa Tecnologia e Gestão de Negócios</p>
@@ -173,126 +242,160 @@
                         </p>
                     </div>
                 </article>
+
                 <article class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-meta"><span>2014 — 2018</span><span>Previous legal experience</span></div>
+                    <div class="timeline-meta">
+                        <span>2014 — 2018</span>
+                        <span>Legal background</span>
+                    </div>
                     <div class="timeline-content">
                         <h3>Intern</h3>
                         <p class="company">Public Ministry and law firms</p>
-                        <p>Document preparation support, proceedings follow-up and administrative or judicial record control across different professional environments.</p>
+                        <p>
+                            Document preparation support, proceedings follow-up and administrative or judicial record
+                            control across different professional environments.
+                        </p>
                     </div>
                 </article>
             </div>
         </section>
 
-        <section class="content-section knowledge-section" id="knowledge" data-reveal>
-            <div class="section-heading">
-                <p>03 / Knowledge</p>
-                <h2>Knowledge</h2>
-            </div>
-            <div class="skills-grid">
-                <article class="skill-card"><span class="skill-index">01</span><h3>Automation</h3><p>Playwright and Cypress in JavaScript for E2E suites in web projects.</p></article>
-                <article class="skill-card"><span class="skill-index">02</span><h3>Quality</h3><p>Functional, exploratory, regression and post-release testing.</p></article>
-                <article class="skill-card"><span class="skill-index">03</span><h3>Product</h3><p>Requirements analysis, Figma prototyping and product/UX analysis.</p></article>
-                <article class="skill-card"><span class="skill-index">04</span><h3>Technology</h3><p>SQL, REST API, JavaScript, HTML, CSS and C#.</p></article>
-            </div>
-        </section>
-
-        <section class="content-section cert-section" id="tools" data-reveal>
-            <div class="section-heading">
-                <p>04 / Tools</p>
-                <h2>Technologies and practices</h2>
+        <!-- Ferramentas, tecnologias e práticas em grade 2×3 -->
+        <section class="content-section" id="tools">
+            <div class="section-heading section-heading--stacked">
+                <p class="section-label">Technical stack</p>
+                <h2>Tools and practices</h2>
             </div>
 
-            <div class="tool-grid">
-                <article>
-                    <p>Automation</p>
-                    <div class="tags">
-                        <span>Playwright (JavaScript)</span>
-                        <span>Cypress (JavaScript)</span>
-                    </div>
-                </article>
-                <article>
-                    <p>API testing and data</p>
-                    <div class="tags">
-                        <span>Postman</span>
-                        <span>REST API</span>
-                        <span>SQL</span>
-                    </div>
-                </article>
-                <article>
-                    <p>Management and prototyping</p>
-                    <div class="tags">
-                        <span>Jira</span>
-                        <span>Trello</span>
-                        <span>Figma</span>
-                    </div>
-                </article>
-                <article>
-                    <p>Version control and CI/CD</p>
-                    <div class="tags">
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>GitLab</span>
-                        <span>GitHub Actions</span>
-                    </div>
-                </article>
-                <article>
-                    <p>Methodologies and practices</p>
-                    <div class="tags">
-                        <span>Scrum</span>
-                        <span>Kanban</span>
-                        <span>BDD</span>
-                        <span>TDD</span>
-                    </div>
-                </article>
-                <article>
-                    <p>Types of testing</p>
-                    <div class="tags">
-                        <span>Functional</span>
-                        <span>Exploratory</span>
-                        <span>Regression</span>
-                        <span>E2E</span>
-                        <span>Post-release</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="content-section" id="certifications" data-reveal>
-            <div class="section-heading">
-                <p>05 / Certifications</p>
-                <h2>Continuous learning</h2>
-            </div>
-            <div class="cert-grid">
-                <article><span>UX</span><h3>UX Fundamentals</h3><p>Understand the User Experience</p></article>
-                <article><span>QA</span><h3>Software Test Automation</h3><p>Complete software testing course</p></article>
-                <article><span>WEB</span><h3>Cypress Test Automation</h3><p>Practical web test automation</p></article>
-                <article><span>QA</span><h3>Professional Development in Software Testing</h3><p>Technical preparation and career growth in QA</p></article>
-            </div>
-        </section>
-
-        <section class="content-section final-grid" id="education" data-reveal>
-            <div>
-                <div class="section-heading">
-                    <p>06 / Education</p>
-                    <h2>Degrees</h2>
+            <div class="spec-ledger">
+                <div class="spec-row">
+                    <h3>Web automation</h3>
+                    <p class="spec-items">
+                        <strong>Playwright</strong> and <strong>Cypress</strong> (JavaScript / TypeScript) — E2E suites for web applications.
+                    </p>
                 </div>
-                <div class="education-list">
-                    <article><span>Completed on Oct 31, 2024</span><h3>Lato Sensu Postgraduate in Software Testing</h3><p>Universidade Cruzeiro do Sul — 360 hours</p></article>
-                    <article><span>2021 — 2023</span><h3>IT Management</h3><p>FATEC Catanduva</p></article>
-                    <article><span>2014 — 2018</span><h3>Law Degree</h3><p>UNIFIPA — Centro Universitario Padre Albino</p></article>
+                <div class="spec-row">
+                    <h3>Types of testing</h3>
+                    <p class="spec-items">
+                        Functional<span class="spec-sep">·</span>Exploratory<span class="spec-sep">·</span>Regression<span class="spec-sep">·</span>E2E<span class="spec-sep">·</span>Post-release
+                    </p>
+                </div>
+                <div class="spec-row">
+                    <h3>API and data</h3>
+                    <p class="spec-items">
+                        <strong>REST API</strong><span class="spec-sep">·</span><strong>Postman</strong><span class="spec-sep">·</span><strong>SQL</strong>
+                    </p>
+                </div>
+                <div class="spec-row">
+                    <h3>Product and management</h3>
+                    <p class="spec-items">
+                        Requirements analysis<span class="spec-sep">·</span><strong>Figma</strong> (UX)<span class="spec-sep">·</span>Jira<span class="spec-sep">·</span>Trello
+                    </p>
+                </div>
+                <div class="spec-row">
+                    <h3>Code and CI/CD</h3>
+                    <p class="spec-items">
+                        <strong>JavaScript</strong><span class="spec-sep">·</span><strong>TypeScript</strong><span class="spec-sep">·</span>HTML<span class="spec-sep">·</span>CSS<span class="spec-sep">·</span>C#<span class="spec-sep">·</span>Git<span class="spec-sep">·</span>GitHub<span class="spec-sep">·</span>GitLab<span class="spec-sep">·</span>GitHub Actions
+                    </p>
+                </div>
+                <div class="spec-row">
+                    <h3>Methodologies</h3>
+                    <p class="spec-items">
+                        Scrum<span class="spec-sep">·</span>Kanban<span class="spec-sep">·</span>BDD<span class="spec-sep">·</span>TDD
+                    </p>
                 </div>
             </div>
-            <aside class="contact-card">
-                <p class="eyebrow">Let's talk</p>
-                <h2>Want to add quality to your product?</h2>
-                <div class="contact-card-actions">
+        </section>
+
+        <!-- Certificações e cursos livres em grade 2×2 -->
+        <section class="content-section" id="certifications">
+            <div class="section-heading section-heading--stacked">
+                <p class="section-label">Courses</p>
+                <h2>Certifications</h2>
+            </div>
+
+            <div class="cert-list">
+                <article class="cert-row">
+                    <span class="cert-track">UX</span>
+                    <div>
+                        <h3>UX Fundamentals</h3>
+                        <p>Understand the User Experience</p>
+                    </div>
+                </article>
+                <article class="cert-row">
+                    <span class="cert-track">QA</span>
+                    <div>
+                        <h3>Software Test Automation</h3>
+                        <p>Complete software testing course</p>
+                    </div>
+                </article>
+                <article class="cert-row">
+                    <span class="cert-track">Web</span>
+                    <div>
+                        <h3>Cypress Test Automation</h3>
+                        <p>Practical web test automation</p>
+                    </div>
+                </article>
+                <article class="cert-row">
+                    <span class="cert-track">QA</span>
+                    <div>
+                        <h3>Professional Development in Software Testing</h3>
+                        <p>Technical preparation and career growth in QA</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Formação acadêmica e faixa final de contato -->
+        <section class="content-section" id="education">
+            <div class="section-heading">
+                <p class="section-label">Degrees</p>
+                <h2>Education</h2>
+            </div>
+
+            <div class="education-list">
+                <article class="education-row">
+                    <span class="education-date">Completed Oct 31, 2024</span>
+                    <div>
+                        <h3>Lato Sensu Postgraduate in Software Testing</h3>
+                        <p>Universidade Cruzeiro do Sul — 360 hours</p>
+                    </div>
+                </article>
+                <article class="education-row">
+                    <span class="education-date">2021 — 2023</span>
+                    <div>
+                        <h3>IT Management</h3>
+                        <p>FATEC Catanduva</p>
+                    </div>
+                </article>
+                <article class="education-row">
+                    <span class="education-date">2014 — 2018</span>
+                    <div>
+                        <h3>Law Degree</h3>
+                        <p>UNIFIPA — Centro Universitário Padre Albino</p>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="contact-band" aria-label="Contact">
+                <div class="contact-band-copy">
+                    <p class="section-label">Contact</p>
+                    <h3>Want to talk?</h3>
+                    <p>Available to chat about QA roles and quality assurance opportunities.</p>
+                </div>
+                <div class="contact-band-actions">
                     <a class="button button-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-                    <div class="contact-card-secondary">
-                        <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-                        <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
-                            aria-label="Copy email address" title="Copy email">⧉</button>
+                    <div class="contact-band-links">
+                        <span class="contact-item">
+                            <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+                            <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                                aria-label="Copy email address" title="Copy email">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </span>
                         <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
@@ -301,8 +404,12 @@
         </section>
     </main>
 
-    <footer><p>João Vítor Morandin</p><p>QA Analyst / Brazil</p></footer>
+    <footer>
+        <p>João Vítor Morandin</p>
+        <p>QA Analyst · Brazil</p>
+    </footer>
 
+    <!-- Versão oculta na tela: usada tanto na prévia do modal quanto na impressão/PDF A4 -->
     <section class="print-cv" id="print-cv" aria-label="PDF resume">
         <header class="print-header">
             <h1>João Vítor Morandin</h1>
@@ -313,7 +420,7 @@
         </header>
         <section class="print-section">
             <h2>Professional summary</h2>
-            <p>QA Analyst with 6+ years of experience in manual, exploratory and regression testing, REST API testing with Postman, E2E automation with Playwright and Cypress in JavaScript, SQL validation and product/UX analysis with Figma. Fluent in English.</p>
+            <p>QA Analyst working since 2019 in manual, exploratory and regression testing, REST API testing with Postman, E2E automation with Playwright and Cypress in JavaScript, SQL validation and product/UX analysis with Figma. Fluent in English.</p>
         </section>
         <section class="print-section">
             <h2>Professional experience</h2>
@@ -336,35 +443,22 @@
             </article>
         </section>
         <section class="print-section">
-            <h2>Technologies and practices</h2>
-            <p><strong>Automation:</strong> Playwright (JavaScript), Cypress (JavaScript) · <strong>Types of testing:</strong> Functional, exploratory, regression, E2E, post-release · <strong>API and data:</strong> REST API, Postman, SQL · <strong>Management and prototyping:</strong> Jira, Trello, Figma · <strong>Version control and CI/CD:</strong> Git, GitHub, GitLab, GitHub Actions · <strong>Methodologies:</strong> Scrum, Kanban, BDD, TDD</p>
+            <h2>Tools and practices</h2>
+            <p><strong>Automation:</strong> Playwright and Cypress (JavaScript / TypeScript) · <strong>Types of testing:</strong> Functional, exploratory, regression, E2E, post-release · <strong>API and data:</strong> REST API, Postman, SQL · <strong>Product and management:</strong> Figma, Jira, Trello · <strong>Code and CI/CD:</strong> JavaScript, TypeScript, HTML, CSS, C#, Git, GitHub, GitLab, GitHub Actions · <strong>Methodologies:</strong> Scrum, Kanban, BDD, TDD</p>
         </section>
         <section class="print-section print-education">
             <h2>Education</h2>
             <ul>
-                <li><strong>Lato Sensu Postgraduate in Software Testing</strong> — Universidade Cruzeiro do Sul — 360 hours — Completed on Oct 31, 2024</li>
+                <li><strong>Lato Sensu Postgraduate in Software Testing</strong> — Universidade Cruzeiro do Sul — 360 hours — Completed Oct 31, 2024</li>
                 <li><strong>IT Management</strong> — FATEC Catanduva — 2021–2023</li>
                 <li><strong>Law Degree</strong> — UNIFIPA — Centro Universitário Padre Albino — 2014–2018</li>
             </ul>
         </section>
     </section>
 
+    <!-- Comportamentos exclusivos da página completa: seção ativa no scroll, voltar ao topo e drawer mobile -->
     <script>
-        const root = document.documentElement;
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const savedTheme = localStorage.getItem('cv-theme');
-        root.dataset.theme = savedTheme || 'dark';
-        function updateThemeIcon() { themeIcon.textContent = root.dataset.theme === 'light' ? '◑' : '◐'; }
-        updateThemeIcon();
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
-            root.dataset.theme = nextTheme;
-            localStorage.setItem('cv-theme', nextTheme);
-            updateThemeIcon();
-        });
-
-        const sectionLinks = [...document.querySelectorAll('.section-nav a')];
+        const sectionLinks = [...document.querySelectorAll('.section-links a')];
         const sectionTargets = sectionLinks
             .map(link => document.querySelector(link.getAttribute('href')))
             .filter(Boolean);
@@ -382,12 +476,14 @@
                 }
             });
 
-            sectionLinks.forEach(link => {
-                link.classList.toggle(
-                    'active',
-                    link.getAttribute('href') === `#${activeTarget.id}`
-                );
-            });
+            if (activeTarget) {
+                sectionLinks.forEach(link => {
+                    link.classList.toggle(
+                        'active',
+                        link.getAttribute('href') === `#${activeTarget.id}`
+                    );
+                });
+            }
         }
 
         window.addEventListener('scroll', () => {
@@ -400,24 +496,6 @@
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-
-        const revealElements = [...document.querySelectorAll('[data-reveal]')];
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reducedMotion || !('IntersectionObserver' in window)) {
-            revealElements.forEach(element => element.classList.add('revealed'));
-        } else {
-            const revealObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-            revealElements.forEach(element => revealObserver.observe(element));
-        }
 
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenuClose = document.getElementById('mobile-menu-close');
@@ -443,11 +521,13 @@
             link.addEventListener('click', () => setMobileMenu(false));
         });
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') setMobileMenu(false);
+            if (event.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+                setMobileMenu(false);
+            }
         });
-
     </script>
-    <script src="language-switcher.js?v=20261222-2"></script>
+    <!-- Script compartilhado: idioma, cópia rápida e prévia/impressão de PDF -->
+    <script src="language-switcher.js?v=20261230-2"></script>
 </body>
 
 </html>

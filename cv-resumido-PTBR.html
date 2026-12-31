@@ -2,9 +2,11 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados básicos e cor da barra do navegador no mobile -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Currículo resumido de João Vítor Morandin, QA Analyst.">
+    <meta name="theme-color" content="#08080e">
     <title>João Vítor Morandin | Resumo</title>
     <link rel="canonical" href="https://jvmorandin.github.io/CV-master/cv-resumido-PTBR.html">
     <meta property="og:type" content="website">
@@ -21,31 +23,36 @@
     <meta name="twitter:description" content="Currículo resumido de QA Analyst com foco em testes manuais, Cypress, Playwright e testes de API.">
     <meta name="twitter:image" content="https://jvmorandin.github.io/CV-master/Imagens/og-curriculo.png">
     <link rel="icon" type="image/png" href="Imagens/favicon.png">
-    <link rel="stylesheet" href="style.css?v=20261222-2">
+    <!-- Tipografia (Google Fonts) + folha de estilos principal (atualize ?v= ao alterar CSS/JS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261230-8">
 </head>
 
 <body>
-    <div class="noise" aria-hidden="true"></div>
-
+    <!-- Cabeçalho da versão resumida: volta para a completa e alterna idioma -->
     <header class="topbar">
-        <a class="brand" href="#inicio" aria-label="Ir para o início">
-            <span class="brand-mark">JM</span>
-            <span>João Morandin</span>
-        </a>
-        <nav class="nav-actions" aria-label="Navegação principal">
+        <a class="brand" href="index.html">João Vítor Morandin</a>
+
+        <div class="nav-actions">
             <div class="mode-switch" role="group" aria-label="Formato do currículo">
                 <a class="active" href="cv-resumido-PTBR.html" aria-current="page">Resumo</a>
                 <a href="index.html">Completo</a>
             </div>
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar tema">
-                <span id="theme-icon" aria-hidden="true">◐</span>
-            </button>
             <div class="language-picker">
                 <button class="language-button" id="language-toggle" type="button"
                     aria-label="Alterar idioma" aria-haspopup="menu" aria-expanded="false">
-                    <span aria-hidden="true">🌐</span>
+                    <svg class="icon-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18"></path>
+                        <path d="M12 3a14 14 0 0 1 0 18"></path>
+                        <path d="M12 3a14 14 0 0 0 0 18"></path>
+                    </svg>
                     <span class="language-code">PT-BR</span>
-                    <span class="language-caret" aria-hidden="true">⌄</span>
+                    <svg class="language-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
                 </button>
                 <div class="language-menu" id="language-menu" role="menu" aria-label="Escolher idioma">
                     <button type="button" role="menuitem" data-language="pt-BR">
@@ -56,124 +63,152 @@
                     </button>
                 </div>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
+        <!-- Topo compacto: nome/cargo à esquerda e contatos/ações à direita -->
         <section class="resume-hero" id="inicio">
             <div>
-                <p class="eyebrow"><span class="status-dot"></span> Disponível para oportunidades</p>
-                <h1>João Vítor <span>Morandin</span></h1>
-                <p class="role">QA Analyst <span>/</span> Garantia de Qualidade</p>
+                <p class="hero-kicker">
+                    <span class="kicker-mark" aria-hidden="true"></span>
+                    <span>Aberto a oportunidades</span>
+                </p>
+                <h1>João Vítor Morandin</h1>
+                <p class="role">QA Analyst — Garantia de Qualidade de Software</p>
             </div>
 
             <div class="resume-contact" aria-label="Canais de contato">
-                <p>Catanduva, SP · Trabalho remoto</p>
-                <a class="resume-whatsapp-primary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-                <div class="resume-contact-action">
-                    <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
-                    <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
-                        aria-label="Copiar endereço de e-mail" title="Copiar e-mail">⧉</button>
-                </div>
-                <div class="resume-contact-action">
-                    <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
-                        aria-label="Copiar número do WhatsApp" title="Copiar WhatsApp">⧉</button>
-                </div>
-                <div>
+                <p class="resume-location">Catanduva, SP · Trabalho remoto</p>
+                <div class="resume-contact-links">
+                    <span class="contact-item">
+                        <a href="mailto:jvmorandin.new@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
+                        <button class="copy-button" type="button" data-copy="jvmorandin.new@gmail.com"
+                            aria-label="Copiar endereço de e-mail" title="Copiar e-mail">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </span>
+                    <span class="contact-item">
+                        <a href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <button class="copy-button" type="button" data-copy="+55 (17) 99213-4521"
+                            aria-label="Copiar número do WhatsApp" title="Copiar WhatsApp">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </span>
                     <a href="https://www.linkedin.com/in/joão-vítor-morandin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://www.github.com/JvMorandin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
-                <button class="button button-secondary" id="print-button" type="button">Baixar PDF</button>
+                <div class="resume-contact-buttons">
+                    <button class="button button-primary" id="print-button" type="button">Baixar PDF</button>
+                    <a class="button button-secondary" href="https://wa.me/5517992134521" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
             </div>
         </section>
 
-        <section class="resume-section" data-reveal>
-            <div class="resume-section-heading">
-                <span>01</span>
-                <h2>Resumo profissional</h2>
-            </div>
-            <p>
-                QA Analyst com 6+ anos de experiência em testes manuais, exploratórios e de regressão,
-                API REST com Postman, automação E2E com Playwright e Cypress em JavaScript,
-                validação em SQL e visão de produto/UX com Figma. Inglês fluente.
-            </p>
-            <div class="language-tags">
-                <span>PT — Nativo</span>
-                <span>EN — Fluente</span>
-                <span>JP — Básico</span>
-            </div>
-        </section>
-
+        <!-- Resumo profissional e idiomas -->
         <section class="resume-section">
             <div class="resume-section-heading">
-                <span>02</span>
-                <h2>Experiência profissional</h2>
+                <h2>Resumo</h2>
             </div>
-            <article class="resume-experience">
-                <div>
-                    <h3>QA Analyst</h3>
-                    <p>2Mundos</p>
+            <div class="resume-section-body">
+                <p>
+                    QA Analyst com atuação desde 2019 em testes manuais, exploratórios e de regressão,
+                    API REST com Postman, automação E2E com Playwright e Cypress em JavaScript,
+                    validação em SQL e visão de produto/UX com Figma. Inglês fluente.
+                </p>
+                <div class="language-inline">
+                    <span>PT — Nativo</span>
+                    <span>EN — Fluente</span>
+                    <span>JP — Básico</span>
                 </div>
-                <span>Abril de 2023 — Atual · Remoto</span>
-                <ul>
-                    <li>Estratégia e execução de testes manuais, funcionais, exploratórios, regressivos e pós-release.</li>
-                    <li>Desenvolvimento e manutenção de suítes E2E com Cypress e Playwright em JavaScript.</li>
-                    <li>Planejamento de testes de API REST, validações em SQL e análise de requisitos.</li>
-                    <li>Bug reporting estruturado e acompanhamento de defeitos no Jira e GitLab.</li>
-                </ul>
-            </article>
-            <article class="resume-experience">
-                <div>
-                    <h3>QA Analyst</h3>
-                    <p>Integrativa Tecnologia e Gestão de Negócios</p>
-                </div>
-                <span>Novembro de 2019 — Março de 2023</span>
-                <ul>
-                    <li>Criação e execução de casos de teste funcionais e regressivos.</li>
-                    <li>Acompanhamento das demandas da equipe de desenvolvimento e priorização de correções/releases.</li>
-                    <li>Prototipagem no Figma, automação de testes web e validação em SQL.</li>
-                </ul>
-            </article>
+            </div>
         </section>
 
+        <!-- Experiências principais em formato de bullets -->
         <section class="resume-section">
             <div class="resume-section-heading">
-                <span>03</span>
-                <h2>Tecnologias e práticas</h2>
+                <h2>Experiência</h2>
             </div>
-            <div class="resume-tools">
-                <p><strong>Automação</strong><span>Playwright (JavaScript), Cypress (JavaScript)</span></p>
-                <p><strong>Tipos de teste</strong><span>Funcional, exploratório, regressão, E2E, pós-release</span></p>
-                <p><strong>API e dados</strong><span>API REST, Postman, SQL</span></p>
-                <p><strong>Gestão</strong><span>Jira, Trello, Figma</span></p>
-                <p><strong>CI/CD e versionamento</strong><span>Git, GitHub, GitLab, GitHub Actions</span></p>
-                <p><strong>Metodologias</strong><span>Scrum, Kanban, BDD, TDD</span></p>
+            <div class="resume-section-body">
+                <article class="resume-experience">
+                    <div class="resume-exp-head">
+                        <h3>QA Analyst</h3>
+                        <span>Abr 2023 — atual · Remoto</span>
+                    </div>
+                    <p class="resume-exp-company">2Mundos</p>
+                    <ul>
+                        <li>Estratégia e execução de testes manuais, funcionais, exploratórios, regressivos e pós-release.</li>
+                        <li>Desenvolvimento e manutenção de suítes E2E com Cypress e Playwright em JavaScript.</li>
+                        <li>Planejamento de testes de API REST, validações em SQL e análise de requisitos.</li>
+                        <li>Bug reporting estruturado e acompanhamento de defeitos no Jira e GitLab.</li>
+                    </ul>
+                </article>
+                <article class="resume-experience">
+                    <div class="resume-exp-head">
+                        <h3>QA Analyst</h3>
+                        <span>Nov 2019 — Mar 2023</span>
+                    </div>
+                    <p class="resume-exp-company">Integrativa Tecnologia e Gestão de Negócios</p>
+                    <ul>
+                        <li>Criação e execução de casos de teste funcionais e regressivos.</li>
+                        <li>Acompanhamento das demandas da equipe de desenvolvimento e priorização de correções/releases.</li>
+                        <li>Prototipagem no Figma, automação de testes web e validação em SQL.</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
-        <section class="resume-section resume-education">
+        <!-- Lista compacta de ferramentas e metodologias -->
+        <section class="resume-section">
             <div class="resume-section-heading">
-                <span>04</span>
+                <h2>Ferramentas</h2>
+            </div>
+            <div class="resume-section-body">
+                <div class="resume-tools">
+                    <p><strong>Automação</strong><span>Playwright e Cypress (JavaScript / TypeScript)</span></p>
+                    <p><strong>Tipos de teste</strong><span>Funcional, exploratório, regressão, E2E, pós-release</span></p>
+                    <p><strong>API e dados</strong><span>API REST, Postman, SQL</span></p>
+                    <p><strong>Produto e gestão</strong><span>Figma, Jira, Trello</span></p>
+                    <p><strong>Código e CI/CD</strong><span>JavaScript, TypeScript, HTML, CSS, C#, Git, GitHub, GitLab, GitHub Actions</span></p>
+                    <p><strong>Metodologias</strong><span>Scrum, Kanban, BDD, TDD</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formação acadêmica -->
+        <section class="resume-section">
+            <div class="resume-section-heading">
                 <h2>Formação</h2>
             </div>
-            <article>
-                <h3>Pós-graduação Lato Sensu em Testes de Software</h3>
-                <p>Universidade Cruzeiro do Sul · 360 horas · Concluída em 31/10/2024</p>
-            </article>
-            <article>
-                <h3>Gestão de TI</h3>
-                <p>FATEC Catanduva · 2021–2023</p>
-            </article>
-            <article>
-                <h3>Direito</h3>
-                <p>UNIFIPA — Centro Universitário Padre Albino · 2014–2018</p>
-            </article>
+            <div class="resume-section-body resume-edu-list">
+                <article>
+                    <h3>Pós-graduação Lato Sensu em Testes de Software</h3>
+                    <p>Universidade Cruzeiro do Sul · 360 horas · Concluída em 31/10/2024</p>
+                </article>
+                <article>
+                    <h3>Gestão de TI</h3>
+                    <p>FATEC Catanduva · 2021–2023</p>
+                </article>
+                <article>
+                    <h3>Direito</h3>
+                    <p>UNIFIPA — Centro Universitário Padre Albino · 2014–2018</p>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer><p>João Vítor Morandin</p><p>QA Analyst / Brasil</p></footer>
+    <footer>
+        <p>João Vítor Morandin</p>
+        <p>QA Analyst · Catanduva, SP</p>
+    </footer>
 
+    <!-- Versão oculta na tela: usada tanto na prévia do modal quanto na impressão/PDF A4 -->
     <section class="print-cv" id="print-cv" aria-label="Currículo para PDF">
         <header class="print-header">
             <h1>João Vítor Morandin</h1>
@@ -184,17 +219,17 @@
         </header>
         <section class="print-section">
             <h2>Resumo profissional</h2>
-            <p>QA Analyst com mais de 6 anos de experiência em testes manuais, exploratórios e de regressão, API REST com Postman, automação E2E com Playwright e Cypress em JavaScript, validações em SQL e visão de produto/UX com Figma. Inglês fluente.</p>
+            <p>QA Analyst com atuação desde 2019 em testes manuais, exploratórios e de regressão, API REST com Postman, automação E2E com Playwright e Cypress em JavaScript, validações em SQL e visão de produto/UX com Figma. Inglês fluente.</p>
         </section>
         <section class="print-section">
             <h2>Experiência profissional</h2>
             <article>
                 <div class="print-experience-heading"><h3>QA Analyst · 2Mundos</h3><span>Abril de 2023 — Atual · Remoto</span></div>
                 <ul>
-                    <li>Elaboração de Test Cases e execução de testes manuais.</li>
-                    <li>Desenvolvimento de automações com Cypress e Playwright.</li>
-                    <li>Planejamento e execução de testes de API.</li>
-                    <li>Colaboração com desenvolvimento para validação de funcionalidades e identificação de defeitos.</li>
+                    <li>Estratégia e execução de testes manuais, funcionais, exploratórios, regressivos e pós-release.</li>
+                    <li>Desenvolvimento e manutenção de suítes E2E com Cypress e Playwright em JavaScript.</li>
+                    <li>Planejamento de testes de API REST e validações em SQL.</li>
+                    <li>Reportes estruturados e acompanhamento de defeitos no Jira e GitLab.</li>
                 </ul>
             </article>
             <article>
@@ -207,8 +242,8 @@
             </article>
         </section>
         <section class="print-section">
-            <h2>Tecnologias e práticas</h2>
-            <p><strong>Automação:</strong> Playwright (JavaScript), Cypress (JavaScript) · <strong>Tipos de teste:</strong> Funcional, exploratório, regressão, E2E, pós-release · <strong>API e dados:</strong> REST API, Postman, SQL · <strong>Gestão e prototipagem:</strong> Jira, Trello, Figma · <strong>Versionamento e CI/CD:</strong> Git, GitHub, GitLab, GitHub Actions · <strong>Metodologias:</strong> Scrum, Kanban, BDD, TDD</p>
+            <h2>Ferramentas e práticas</h2>
+            <p><strong>Automação:</strong> Playwright e Cypress (JavaScript / TypeScript) · <strong>Tipos de teste:</strong> Funcional, exploratório, regressão, E2E, pós-release · <strong>API e dados:</strong> API REST, Postman, SQL · <strong>Produto e gestão:</strong> Figma, Jira, Trello · <strong>Código e CI/CD:</strong> JavaScript, TypeScript, HTML, CSS, C#, Git, GitHub, GitLab, GitHub Actions · <strong>Metodologias:</strong> Scrum, Kanban, BDD, TDD</p>
         </section>
         <section class="print-section print-education">
             <h2>Formação</h2>
@@ -220,39 +255,8 @@
         </section>
     </section>
 
-    <script>
-        const root = document.documentElement;
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const savedTheme = localStorage.getItem('cv-theme');
-        root.dataset.theme = savedTheme || 'dark';
-        function updateThemeIcon() { themeIcon.textContent = root.dataset.theme === 'light' ? '◑' : '◐'; }
-        updateThemeIcon();
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
-            root.dataset.theme = nextTheme;
-            localStorage.setItem('cv-theme', nextTheme);
-            updateThemeIcon();
-        });
-        const revealElements = [...document.querySelectorAll('[data-reveal]')];
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reducedMotion || !('IntersectionObserver' in window)) {
-            revealElements.forEach(element => element.classList.add('revealed'));
-        } else {
-            const revealObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-            revealElements.forEach(element => revealObserver.observe(element));
-        }
-    </script>
-    <script src="language-switcher.js?v=20261222-2"></script>
+    <!-- Script compartilhado: idioma, cópia rápida e prévia/impressão de PDF -->
+    <script src="language-switcher.js?v=20261230-2"></script>
 </body>
 
 </html>
